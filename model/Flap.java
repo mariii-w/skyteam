@@ -1,3 +1,4 @@
+package model;
 public class Flap{
     private boolean[] flapsStatus;
 

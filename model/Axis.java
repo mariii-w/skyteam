@@ -1,3 +1,4 @@
+package model;
 public class Axis {
     private int currentTilt;
 

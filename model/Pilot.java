@@ -1,3 +1,4 @@
+package model;
 public class Pilot extends Player{
     private LandingGear landingGears;
     private Brake brakes;

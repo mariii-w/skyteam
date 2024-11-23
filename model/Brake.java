@@ -1,3 +1,4 @@
+package model;
 public class Brake {
     private int redMarker;
     private boolean[] breakStatus;

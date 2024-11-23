@@ -1,3 +1,4 @@
+package model;
 public class Airplane {
     private Altitude altitude;
     private Axis axis;

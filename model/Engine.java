@@ -1,3 +1,4 @@
+package model;
 public class Engine {
     private int currentPosition;
     private int distanceToAirport;

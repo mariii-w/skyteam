@@ -1,3 +1,4 @@
+package model;
 public class Token {
     private String type;
     private int quantity;

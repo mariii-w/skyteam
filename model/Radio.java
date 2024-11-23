@@ -1,3 +1,4 @@
+package model;
 public class Radio {
     private int[] planesOnTrack;
 

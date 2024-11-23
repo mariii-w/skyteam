@@ -1,3 +1,4 @@
+package model;
 public class CoPilot extends Player{
     private Flap flaps;
     private Radio radio1;

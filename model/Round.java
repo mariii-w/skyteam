@@ -1,3 +1,4 @@
+package model;
 public class Round {
     private int turnsLeft;
     private Player[] players;
