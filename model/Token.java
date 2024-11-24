@@ -5,7 +5,7 @@ public class Token {
 
     public Token(String type){
         this.type=type;
-        this.quantity=1;
+        this.quantity = 0;
     }
 
     public void useToken(){

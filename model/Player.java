@@ -3,18 +3,18 @@ public class Player {
     protected String name;
     protected String role;
     protected Airplane airplane;
-    protected Token[] coffeeTokens;
-    protected Dice[] dices;
+    protected Token coffeeTokens;
+    protected int [] dice;
 
     public Player(String name, String role){
         this.name = name;
         this.role = role;
         airplane = new Airplane();
-        coffeeTokens = new Token[3];
-        dices = new Dice[4];
+        coffeeTokens = new Token("Coffee");
+        dice = new Dice().rollDice();
     }
 
-    public void placeDice(){
+    public void placeDice(int diceValue, int Placeholder){
 
     }
 }
