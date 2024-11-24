@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Random;
 
 class Main {
 
@@ -18,6 +19,16 @@ class Main {
     static boolean brakeLevel2 = false;
     static boolean brakeLevel3 = false;
     static int brakeLever = 0;
+    static int currentCoffeeToken=0;
+    static int currentDiceValue;
+    static int currentRellToken=2;
+
+    public static int roll(){
+        Random random = new Random();
+        currentDiceValue = random.nextInt(6)+1;
+        return currentDiceValue;
+    }
+
     public static int planeTilt(int pilot, int coPilot, int num) {
         int currentPosition = num;
         if(pilot > coPilot){
@@ -97,6 +108,31 @@ class Main {
         }
     }
 
+    public static int usingCoffeeToken(String decision){
+
+        if(currentCoffeeToken>0 && decision.equals("add") && currentDiceValue>1 && currentDiceValue<6){
+            currentDiceValue++;
+            currentCoffeeToken--;
+        } else if(currentCoffeeToken>0 && decision.equals("sub") && currentDiceValue>1 && currentDiceValue<6){
+            currentDiceValue--;
+            currentCoffeeToken--;
+        }
+        return currentDiceValue;
+    }
+    public static int concentration(){
+        if(currentCoffeeToken <3){
+            currentCoffeeToken++;
+        }
+        return currentCoffeeToken;
+    }
+    public static int reroll(){
+
+        if(currentRellToken>0){
+            currentDiceValue= roll();
+            currentRellToken--;
+        }
+        return currentDiceValue;
+    }
     public static void main(String[] args) {
 
         int axis = planeTilt(3,4,currentAxis);
