@@ -6,9 +6,9 @@ public class Pilot extends Player{
 
     public Pilot(String name){
         super(name, "Pilot");
-        landingGears= new LandingGear();
-        brakes = new Brake()
-        radio=new Radio();
+        landingGears = new LandingGear();
+        brakes = new Brake();
+        radio = new Radio();
     }
 
     public void activateLandingGear(){

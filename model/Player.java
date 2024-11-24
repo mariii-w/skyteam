@@ -6,12 +6,12 @@ public class Player {
     protected Token[] coffeeTokens;
     protected Dice[] dices;
 
-    public Player(){
-        this.name="Unknown";
-        this.role= "Unknown";
-        airplane=new Airplane();
-        coffeeTokens=new Token[3];
-        dices= new Dice[4];
+    public Player(String name, String role){
+        this.name = name;
+        this.role = role;
+        airplane = new Airplane();
+        coffeeTokens = new Token[3];
+        dices = new Dice[4];
     }
 
     public void placeDice(){
