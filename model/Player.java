@@ -14,6 +14,9 @@ public class Player {
         dice = new Dice().rollDice();
     }
 
+    public Airplane getAirplane() {
+        return airplane;
+    }
     public void placeDice(int diceValue, int Placeholder){
 
     }

@@ -1,15 +1,24 @@
 package model;
 public class Brake {
     private int redMarker;
-    private boolean[] breakStatus;
+    private boolean [] brakeStatus;
 
     public Brake(){
-        redMarker=2;
-        breakStatus=new boolean[3];
+        redMarker = 2;
+        brakeStatus = new boolean[3];
     }
 
-    public void updateRedMarker(){
-
+    public void deployBrakes(int pilotInput){
+        if (!brakeStatus[0] && pilotInput == 2) {
+            brakeStatus[0] = true;
+            redMarker = pilotInput;
+        } else if (brakeStatus[0] && !brakeStatus[1] && pilotInput == 4) {
+            brakeStatus[1] = true;
+            redMarker = pilotInput;
+        } else if (brakeStatus[1] && !brakeStatus[2] && pilotInput == 6) {
+            brakeStatus[2] = true;
+            redMarker = pilotInput;
+        }
     }
     public void brakeLastRound(){
 

@@ -7,17 +7,25 @@ public class Engine {
     private int orangeMarker;
 
     public Engine(){
-        currentPosition=0;
-        distanceToAirport=7;
-        speed=0;
-        blueMarker=5;
-        orangeMarker=9;
+        currentPosition = 0;
+        distanceToAirport = 7;
+        speed = 0;
+        blueMarker = 5;
+        orangeMarker = 9;
+    }
+
+    public void shiftBlueMarker(){
+        blueMarker ++;
+    }
+
+    public void shiftOrangeMarker(){
+        orangeMarker ++;
     }
     public void adjustSpeed(){
-
+        // Total of 2 dice values when dices are placed in engine placeholders.
     }
     public void adjustPosition(){
-
+        // Retraction of track according to total speed and position of markers.
     }
     public int getCurrentPosition(){
         return currentPosition;
