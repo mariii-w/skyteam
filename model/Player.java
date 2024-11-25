@@ -1,5 +1,5 @@
-import java.util.ArrayList;
 package model;
+import java.util.ArrayList;
 
 public abstract class Player {
     protected String name;

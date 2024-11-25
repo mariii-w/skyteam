@@ -19,7 +19,7 @@ public class Altitude{
             }
         }
 
-        public int getAltitude(){
+        public int getAltitudeValue(){
             return altitude;
         }
         

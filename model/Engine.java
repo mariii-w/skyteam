@@ -25,12 +25,12 @@ public class Engine {
         orangeMarker++;
     }
 
-    public void adjustSpeed(int pilotDice, int coPilotDice){
+    public void adjustSpeed(int pilotDice, int coPilotDice, ArrayList<Integer> planesOnTrack, Airplane airplane){
         speed = pilotDice + coPilotDice;
 
         System.out.println("Speed adjusted to: " +  speed);
 
-        adjustPosition();
+        adjustPosition(planesOnTrack, airplane.getAltitude().getAltitudeValue());
     }
 
     public void adjustPosition(ArrayList<Integer> planesOnTrack, int altitude){

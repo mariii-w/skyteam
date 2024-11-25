@@ -1,4 +1,7 @@
 package model;
+
+import java.util.ArrayList;
+
 public class Airplane {
     private Altitude altitude;
     private Axis axis;
@@ -7,7 +10,6 @@ public class Airplane {
     private LandingGear landingGears;
     private Flap flaps;
     private Brake brakes;
-    private Radio radio;
 
     public Airplane(){
         altitude = new Altitude();
@@ -19,21 +21,26 @@ public class Airplane {
         coffee = new CoffeeManager();
     }
 
-    public void adjustAltitude(){
+    public void adjustSpeed(int pilotDice, int coPilotDice, ArrayList<Integer> planesOnTrack){
+        engine.adjustSpeed(pilotDice, coPilotDice, planesOnTrack, this);
+    }
+
+    public void adjustTilt(){
 
     }
-    public void adjustSpeed(){
 
+    public void deployBrakes(int pilotInput){
+        brakes.deployBrakes(pilotInput);
     }
-    public void ajustTilt(){
 
+    public void deployLandingGear(int pilotInput){
+        landingGears.deployLandingGear(pilotInput, this);
     }
-    public void moveToPosition(){
 
+    public void deployFlaps(int coPilotInput){
+        flaps.deployFlaps(coPilotInput, this);
     }
-    public void updateSpeedGauge(){
 
-    }
     public void useCoffeeTokenAndAdjust(){
 
     }
