@@ -23,4 +23,12 @@ public class Brake {
     public void brakeLastRound(){
 
     }
+    
+    public void setRedMarker(int redMarker){
+        this.redMarker=redMarker;
+    }
+
+    public int getRedMarker(){
+        return redMarker;
+    }
 }

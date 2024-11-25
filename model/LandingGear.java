@@ -20,4 +20,12 @@ public class LandingGear{
             airplane.getEngine().shiftBlueMarker();
         }
     }
+
+    public boolean[] getLandingGearStatus(){
+        return landingGearStatus;
+    }
+
+    public void setLandingGearStatus(boolean[] landingGearStatus){
+        this.landingGearStatus=landingGearStatus;
+    }
 }

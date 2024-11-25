@@ -4,7 +4,7 @@ public class Player {
     protected String role;
     protected Airplane airplane;
     protected Token coffeeTokens;
-    protected int [] dice;
+    protected Dice dice;
 
     public Player(String name, String role){
         this.name = name;
@@ -17,6 +17,7 @@ public class Player {
     public Airplane getAirplane() {
         return airplane;
     }
+    
     public void placeDice(int diceValue, int Placeholder){
 
     }

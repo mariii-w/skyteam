@@ -27,7 +27,12 @@ public class Flap{
     public void updateOrangeMarker(){
 
     }
+
     public boolean[] getFlapsStatus(){
         return flapsStatus;
+    }
+
+    public void setFlapsStatus(boolean[] flapsStatus){
+        this.flapsStatus=flapsStatus;
     }
 }

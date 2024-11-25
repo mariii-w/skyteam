@@ -13,4 +13,8 @@ public class Axis {
     public int getCurrentTilt(){
         return currentTilt;
     }
+    
+    public void setCurrentTilt(int tilt){
+        this.currentTilt=tilt;
+    }
 }

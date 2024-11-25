@@ -42,10 +42,18 @@ public class Game{
     }
 
     public void startRound(){
-        currentRound=new Round(players[0], players[1]);
+        currentRound=new Round(players[0], players[1], this);
         currentRoundNumber=1;
         
         currentRound.playRound();
+    }
+
+    public void nextRound(){
+
+        if(currentRoundNumber<8){
+        currentRoundNumber++;
+        Airplane airplane = players[0].getAirplane().getAltitude().adjustAltitude(currentRoundNumber);
+        }
     }
 
     public void endGame(){
@@ -79,7 +87,7 @@ public class Game{
             }
         }
 
-        int engineSum=pilot.getDices()[0].getValue() + coPilot.getDices()[0].getValue(); //i assumed the first dice is assigned to the engine field, i will change this in the future
+        int engineSum=pilot.getDices()[0].getValue() + coPilot.getDices()[0].getValue(); //i assumed the first dice of both players is assigned to the engine field, i will change this in the future
 
         if(engineSum < pilot.getBrakes().getRedMarker()){
             return false;

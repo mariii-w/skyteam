@@ -46,16 +46,20 @@ public class Airplane {
     public Altitude getAltitude(){
         return altitude;
     }
-    public LandingGear getLandingGears() { return landingGears; }
-    public Brake getBrakes() { return brakes; }
-    public Flap getFlaps() { return flaps; }
+    public LandingGear getLandingGears() { 
+        return landingGears; 
+    }
+
+    public Brake getBrakes() { 
+        return brakes; 
+    }
+
+    public Flap getFlaps() { 
+        return flaps; 
+    }
+
     public CoffeeManager getCoffee(){
         return coffee;
     }
-    public CoffeeManager getCoffee(){
-        return coffee;
-    }
-    public CoffeeManager getCoffee(){
-        return coffee;
-    }
+    
 }
