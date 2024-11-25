@@ -1,19 +1,15 @@
 package model;
 
-public class Dice {
-    private int[] diceValues;
+import java.util.Random;
 
-    public Dice() {
-        diceValues = new int[4];
-    }
+public class Dice {
+    private int value;
+
 
     public int[] rollDice() {
-        for (int i = 0; i < 4; i++){
-            int randomDiceValue = (int) ((Math.random() * 6) +1);
-            diceValues[i] = randomDiceValue;
-        }
+       Random random = new Random();
+        return random.nextInt(6) + 1;
 
-        return diceValues;
     }
 
     public void reRollDice(int n) {
@@ -21,8 +17,8 @@ public class Dice {
         diceValues[n] = randomDiceValue;
     }
 
-    public int[] getDiceValues() {
-        return diceValues;
+    public int getDiceValue() {
+        return value;
     }
 
 }

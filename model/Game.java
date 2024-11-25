@@ -3,15 +3,10 @@ import java.util.Scanner;
 
 public class Game{
     private boolean gameOver;
-    private Player[] players;
+    private Pilot pilot;
+    private CoPilot coPilot;
     private Round currentRound;
     private int currentRoundNumber;
-
-
-
-    public Game(){
-        players=new Player[2];
-    }
 
     public void startGame(){
         Scanner scanner = new Scanner(System.in);
@@ -31,12 +26,12 @@ public class Game{
             scanner.nextLine(); //goes to next line
             
             if(roleChoice1==1){
-                players[0]=new Pilot(name1);
-                players[1]=new CoPilot(name2);
+                pilot=new Pilot(name1);
+                coPilot=new CoPilot(name2);
             }
             else{
-                players[0]=new CoPilot(name1);
-                players[1]=new Pilot(name2);
+                pilot=new Pilot(name2);
+                coPilot=new CoPilot(name1);
             }
             startRound();
     }
@@ -52,7 +47,7 @@ public class Game{
 
         if(currentRoundNumber<8){
         currentRoundNumber++;
-        Airplane airplane = players[0].getAirplane().getAltitude().adjustAltitude(currentRoundNumber);
+        airplane.getAltitude().adjustAltitude(currentRoundNumber);
         }
     }
 
@@ -66,9 +61,6 @@ public class Game{
     }
 
     public boolean checkWinningConditions(Game game){
-        Pilot pilot=(Pilot) game.players[0];
-        CoPilot coPilot = (CoPilot) game.players[1];
-        Airplane airplane = pilot.getAirplane();
 
         if(airplane.getEngine().getDistanceToAirport() !=0 ){
             return false;
@@ -81,15 +73,15 @@ public class Game{
                 return false;
             }
         }
-        for(boolean flap: coPilot.getFlaps().getFlapsStatus()){
+        for(boolean flap: airplane.getFlaps().getFlapsStatus()){
             if(!flap){
                 return false;
             }
         }
 
-        int engineSum=pilot.getDices()[0].getValue() + coPilot.getDices()[0].getValue(); //i assumed the first dice of both players is assigned to the engine field, i will change this in the future
+        int engineSum=pilot.getDices().get(0).getDiceValue() + coPilot.getDices().get(0).getDiceValue(); //i assumed the first dice of both players is assigned to the engine field, i will change this in the future
 
-        if(engineSum < pilot.getBrakes().getRedMarker()){
+        if(engineSum < airplane.getBrakes().getRedMarker()){
             return false;
         }
 

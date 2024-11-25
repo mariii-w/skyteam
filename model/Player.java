@@ -1,25 +1,32 @@
+import java.util.ArrayList;
 package model;
-public class Player {
+
+public abstract class Player {
     protected String name;
     protected String role;
-    protected Airplane airplane;
     protected Token coffeeTokens;
-    protected Dice dice;
+    protected ArrayList<Dice> dices;
 
     public Player(String name, String role){
         this.name = name;
         this.role = role;
-        airplane = new Airplane();
         coffeeTokens = new Token("Coffee");
-        dice = new Dice().rollDice();
+        dices = new ArrayList<>();
+
+        for (int i = 0; i < 4; i++) {
+            Dice dice = new Dice(); 
+            dice.roll();             
+            dices.add(dice);
+        }
     }
 
-    public Airplane getAirplane() {
-        return airplane;
-    }
 
     public void placeDice(int diceValue, int Placeholder){
 
+    }
+
+    public ArrayList<Dice> getDices(){
+        return dices;
     }
 
     public boolean placeDice(Player player, Placeholder placeholder , int placePos, int numthDice){
