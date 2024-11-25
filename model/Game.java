@@ -42,7 +42,7 @@ public class Game{
     }
 
     public void startRound(){
-        currentRound=new Round(players[0], players[1], this);
+        currentRound=new Round(players[0], players[1], airplane);
         currentRoundNumber=1;
         
         currentRound.playRound();
@@ -53,6 +53,9 @@ public class Game{
         if(currentRoundNumber<8){
         currentRoundNumber++;
         airplane.getAltitude().adjustAltitude(currentRoundNumber);
+        }
+        else{
+            endGame();
         }
     }
 

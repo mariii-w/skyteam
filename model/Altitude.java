@@ -6,12 +6,13 @@ public class Altitude{
     
         Altitude(){
             altitude=6000;
+            rerollToken=new Token("reroll", 1);
         }
     
         public void adjustAltitude(int currentRoundNumber){
-            if(currentRoundNumber==2){
-                rerollToken=new Token("reroll", 1);
+            if(currentRoundNumber == 5){
                 altitude-=1000;
+                rerollToken.setQuantity(rerollToken.getQuantity()+1);
             }
             else{
                 altitude-=1000;
