@@ -4,8 +4,9 @@ import java.util.Scanner;
 public class CoPilot extends Player{
     private Radio radio;
 
-    public CoPilot(String name){
+    public CoPilot(String name, Airplane airplane){
         super(name, "CoPilot");
+        this.airplane=airplane;
         radio = new Radio("2");
     }
 

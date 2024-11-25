@@ -57,9 +57,15 @@ public class Radio {
         System.out.println("Current Track: " + planesOnTrack);
     }
 
+
     public void resetFields(){           //when we switch to next round
         for(int i=0; i < fields.length;i++){
             fields[i]=false;
         }
+    }
+
+    //getters
+    public ArrayList<Integer> getPlanesOnTrack(){
+        return planesOnTrack;
     }
 }

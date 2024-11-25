@@ -1,4 +1,7 @@
 package model;
+
+import java.util.ArrayList;
+
 public class Engine {
     private int currentPosition;
     private int distanceToAirport;
@@ -8,27 +11,86 @@ public class Engine {
 
     public Engine(){
         currentPosition = 0;
-        distanceToAirport = 7;
+        distanceToAirport = 6;
         speed = 0;
         blueMarker = 5;
         orangeMarker = 9;
     }
 
     public void shiftBlueMarker(){
-        blueMarker ++;
+        blueMarker++;
     }
 
     public void shiftOrangeMarker(){
-        orangeMarker ++;
+        orangeMarker++;
     }
 
-    public void adjustSpeed(){
-        // Total of 2 dice values when dices are placed in engine placeholders.
+    public void adjustSpeed(int pilotDice, int coPilotDice){
+        speed = pilotDice + coPilotDice;
+
+        System.out.println("Speed adjusted to: " +  speed);
+
+        adjustPosition();
     }
 
-    public void adjustPosition(){
-        // Retraction of track according to total speed and position of markers.
+    public void adjustPosition(ArrayList<Integer> planesOnTrack, int altitude){
+
+        if (altitude == 0 && currentPosition < distanceToAirport) {
+            System.out.println("You crash-landed before reaching the airport!");
+            return;
+        }
+
+        if (currentPosition == distanceToAirport && speed >= blueMarker) {
+            System.out.println("You lost! You overshoot the airport.");
+            return;  
+        }
+        
+
+        if(speed < blueMarker){
+            System.out.println("Plane does not move.");
+        }
+        else if(speed >= blueMarker && speed < orangeMarker){
+            currentPosition++;
+            if (checkPlanesOnTrack(planesOnTrack, currentPosition)) {
+                System.out.println("Plane moves 1 step. Current position: " + currentPosition);
+            }
+            else{
+                return;
+            }
+        }
+        else if(speed >= orangeMarker){
+            if(checkPlanesOnTrack(planesOnTrack, currentPosition+1) && checkPlanesOnTrack(planesOnTrack, currentPosition+2)){
+            currentPosition += 2;
+            System.out.println("Plane moves 2 steps. Current position: " + currentPosition);
+            }
+            else{
+                return;
+            }
+        }
+
+        if (currentPosition > distanceToAirport) { 
+            currentPosition = distanceToAirport; 
+            System.out.println("You overshoot the plane!");
+            return;
+        }
+
+        if (currentPosition == distanceToAirport) {
+            System.out.println("Plane reached the airport.");
+        } 
+        
     }
+
+    public boolean checkPlanesOnTrack(ArrayList<Integer> planesOnTrack, int currentPosition){
+       if(planesOnTrack.get(currentPosition) != 0){
+        System.out.println("There were planes on your track. You crashed.");
+        return false;
+       }
+       else{
+        return true;
+       }
+    }
+
+    //getters
 
     public int getCurrentPosition(){
         return currentPosition;
@@ -37,6 +99,8 @@ public class Engine {
     public int getDistanceToAirport(){
         return distanceToAirport;
     }
+
+    // setters
 
     public void setBlueMarker(int blueMarker){
         this.blueMarker=blueMarker;

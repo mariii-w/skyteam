@@ -4,9 +4,14 @@ import java.util.Scanner;
 public class Game{
     private boolean gameOver;
     private Pilot pilot;
+    private Airplane airplane;
     private CoPilot coPilot;
     private Round currentRound;
     private int currentRoundNumber;
+
+    public Game() {
+        airplane = new Airplane();
+    }
 
     public void startGame(){
         Scanner scanner = new Scanner(System.in);
@@ -26,12 +31,12 @@ public class Game{
             scanner.nextLine(); //goes to next line
             
             if(roleChoice1==1){
-                pilot=new Pilot(name1);
-                coPilot=new CoPilot(name2);
+                pilot=new Pilot(name1, airplane);
+                coPilot=new CoPilot(name2, airplane);
             }
             else{
-                pilot=new Pilot(name2);
-                coPilot=new CoPilot(name1);
+                pilot=new Pilot(name2, airplane);
+                coPilot=new CoPilot(name1, airplane);
             }
             startRound();
     }

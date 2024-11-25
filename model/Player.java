@@ -6,6 +6,7 @@ public abstract class Player {
     protected String role;
     protected Token coffeeTokens;
     protected ArrayList<Dice> dices;
+    protected Airplane airplane;
 
     public Player(String name, String role){
         this.name = name;

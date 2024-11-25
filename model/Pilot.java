@@ -2,8 +2,9 @@ package model;
 public class Pilot extends Player{
     private Radio radio;
 
-    public Pilot(String name){
+    public Pilot(String name, Airplane airplane){
         super(name, "Pilot");
+        this.airplane=airplane;
         radio = new Radio("1");
     }
 
