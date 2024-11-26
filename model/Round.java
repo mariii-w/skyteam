@@ -37,9 +37,10 @@ public class Round {
                dice = scanner.nextInt() + 1;
            } while (dice < 1 || dice > 4);
 
-           pilot.placeDice(pilot.dices.get(dice).getDiceValue(), airplane.getLandingGears(), obj -> obj.deployLandingGear(5,airplane));
-        // Placeholder for now is 0 until we figure something out.
-        // pilot takes action, will be added (placeDice method itself will contain some action)
+           System.out.println("Choose Placeholder : ");
+           String placeHolder = scanner.next();
+
+           pilot.placeDice(pilot.dices.get(dice).getDiceValue(), placeHolder);
        }
        else {
            System.out.println("It's CoPilot's turn.");
@@ -49,9 +50,10 @@ public class Round {
                dice = scanner.nextInt() + 1;
            } while (dice < 1 || dice > 4);
 
-           coPilot.placeDice(coPilot.dices.get(dice).getDiceValue(), airplane.getFlaps(), obj -> obj.deployFlaps(5,airplane));
-           // Placeholder for now is 0 until we figure something out.
-           // coPilot takes action, will be added (placeDice method itself will contain some action)
+           System.out.println("Choose Placeholder : ");
+           String placeHolder = scanner.next();
+
+           coPilot.placeDice(coPilot.dices.get(dice).getDiceValue(), placeHolder);
         }
        }
 

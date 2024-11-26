@@ -22,7 +22,9 @@ public class Airplane {
     }
 
     public void adjustSpeed(int pilotDice, int coPilotDice, ArrayList<Integer> planesOnTrack){
-        engine.adjustSpeed(pilotDice, coPilotDice, planesOnTrack, this);
+        engine.placePilotDice(pilotDice);
+        engine.placeCoPilotDice(coPilotDice);
+        engine.adjustSpeed(planesOnTrack, this);
     }
 
     public void adjustTilt(int pilotDice, int coPilotDice){

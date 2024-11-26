@@ -122,6 +122,9 @@ public class Engine {
     public int getPilotDice(){
         return pilotDice;
     }
+    public int getCoPilotDice(){
+        return coPilotDice;
+    }
 
     // setters
 

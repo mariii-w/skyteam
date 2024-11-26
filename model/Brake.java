@@ -46,6 +46,10 @@ public class Brake {
         this.redMarker=redMarker;
     }
 
+    public boolean[] getBrakeStatus(){
+        return brakeStatus;
+    }
+
     public int getRedMarker(){
         return redMarker;
     }

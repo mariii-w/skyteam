@@ -53,7 +53,7 @@ public class Pilot extends Player{
                 break;
 
             case "coffee": //this contains just filling coffee fields, not using coffee tokens
-                if (coffeeManager.getCoffeeFields()[0] && coffeeManager.getCoffeeFields()[1] && coffeeManager.getCoffeeFields()[2]) {
+                if (airplane.getCoffee().getCoffeeFields()[0] && airplane.getCoffee().getCoffeeFields()[1] && airplane.getCoffee().getCoffeeFields()[2]) {
                     System.out.println("All coffee fields are already filled.");
                 }
                 else{
@@ -67,7 +67,12 @@ public class Pilot extends Player{
 
                 if (input.equals("yes")) {
                     if (coffeeTokens.getQuantity() > 0) {
-                        coffeeTokens.useToken();
+                        int dice;
+                        do {
+                            System.out.println("Choose a dice from range 1-4");
+                            dice = scanner.nextInt() + 1;
+                        } while (dice < 1 || dice > 4);
+                        coffeeTokens.useCoffeeToken(this.dices.get(dice));
                     } else {
                         System.out.println("You don't have any coffee tokens left to use.");
                     }
@@ -79,7 +84,7 @@ public class Pilot extends Player{
                 break;
 
             default:
-                System.out.println("Invalid input.");
+                System.out.println("Invalid input. Read the rules first, FOOL!");
                 break;
                 }
     }
