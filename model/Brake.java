@@ -9,15 +9,36 @@ public class Brake {
     }
 
     public void deployBrakes(int pilotInput){
-        if (!brakeStatus[0] && pilotInput == 2) {
-            brakeStatus[0] = true;
-            redMarker = pilotInput;
-        } else if (brakeStatus[0] && !brakeStatus[1] && pilotInput == 4) {
-            brakeStatus[1] = true;
-            redMarker = pilotInput;
-        } else if (brakeStatus[1] && !brakeStatus[2] && pilotInput == 6) {
-            brakeStatus[2] = true;
-            redMarker = pilotInput;
+        if (pilotInput == 2) {
+            if (!brakeStatus[0]) {
+                brakeStatus[0] = true;
+                redMarker = pilotInput;
+                System.out.println("Brake field 1 is now deployed.");
+            } else {
+                System.out.println("Brake field 1 is already occupied.");
+            }
+        } else if (pilotInput == 4) {
+            if (!brakeStatus[0]) {
+                System.out.println("Brake field 1 must be deployed first before deploying brake field 2.");
+            } else if (!brakeStatus[1]) {
+                brakeStatus[1] = true;
+                redMarker = pilotInput;
+                System.out.println("Brake field 2 is now deployed.");
+            } else {
+                System.out.println("Brake field 2 is already occupied.");
+            }
+        } else if (pilotInput == 6) {
+            if (!brakeStatus[0] || !brakeStatus[1]) {
+                System.out.println("Both Brake field 1 and Brake field 2 must be deployed first before deploying brake field 3.");
+            } else if (!brakeStatus[2]) {
+                brakeStatus[2] = true;
+                redMarker = pilotInput;
+                System.out.println("Brake field 3 is now deployed.");
+            } else {
+                System.out.println("Brake field 3 is already occupied.");
+            }
+        } else {
+            System.out.println("Invalid input for brake deployment. Please choose from 2, 4, or 6.");
         }
     }
     

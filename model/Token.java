@@ -8,11 +8,15 @@ public class Token {
         this.quantity = quantity;
     }
 
-    public void useToken(){
-
+    public void useCoffeeToken(Dice dice){
+        if(quantity> 0){
+            dice.modifyValue();
+            quantity--;
+            System.out.println("You used one of the Coffee Tokens.");
+        }
     }
 
-    public void removeToken(){
+    public void useRerollToken(){
         
     }
 

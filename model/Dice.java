@@ -1,4 +1,5 @@
 package model;
+import java.util.Scanner;
 
 import java.util.Random;
 
@@ -11,13 +12,31 @@ public class Dice {
        value = random.nextInt(6) + 1;
        return value;
     }
+    public void modifyValue(){
+        Scanner scanner = new Scanner(System.in);
+    
+        System.out.println("Do you want to increase or decrease the dice value? (Enter 'increase' or 'decrease')");
+    
+        String input = scanner.nextLine().toLowerCase();
 
-    public int reRollDice() {
-        Random random = new Random();               // I don't think now we need reRoll dice method at all.
-        value = random.nextInt(6) + 1;       // If this.dice is targeted during reroll we know it's only this dice
-        return value;                               // So we can just call roll method again to change the value.
+        if (input.equals("increase")) {
+            if (this.value < 6) {
+                this.value++;  
+                System.out.println("Dice value increased to: " + this.value);
+            } else {
+                System.out.println("Dice value is already at the maximum (6). It can't be increased.");
+            }
+        } else if (input.equals("decrease")) {
+            if (this.value > 1) {
+                this.value--;  
+                System.out.println("Dice value decreased to: " + this.value);
+            } else {
+                System.out.println("Dice value is already at the minimum (1). It can't be decreased.");
+            }
+        }
+
+
     }
-
     public int getDiceValue() {
         return value;
     }

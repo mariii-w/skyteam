@@ -22,9 +22,12 @@ public abstract class Player {
     }
 
 
-    public <T> void placeDice(int diceValue, T instance, java.util.function.Consumer<T> setter){
+    public abstract void placeDice(int diceValue, String playerInput);
+
+    
+   /*  public <T> void placeDice(int diceValue, T instance, java.util.function.Consumer<T> setter){
         setter.accept(instance);
-    }
+    } */
 
     public ArrayList<Dice> getDices(){
         return dices;

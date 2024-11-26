@@ -9,12 +9,26 @@ public class Engine {
     private int blueMarker;
     private int orangeMarker;
 
+    private int pilotDice;
+    private int coPilotDice;
+
     public Engine(){
         currentPosition = 0;
         distanceToAirport = 6;
         speed = 0;
         blueMarker = 5;
         orangeMarker = 9;
+        pilotDice = 0;  
+        coPilotDice = 0;
+    }
+
+
+    public void placePilotDice(int diceValue) {
+        this.pilotDice = diceValue;  
+    }
+
+    public void placeCoPilotDice(int diceValue) {
+        this.coPilotDice = diceValue; 
     }
 
     public void shiftBlueMarker(){
@@ -25,7 +39,7 @@ public class Engine {
         orangeMarker++;
     }
 
-    public void adjustSpeed(int pilotDice, int coPilotDice, ArrayList<Integer> planesOnTrack, Airplane airplane){
+    public void adjustSpeed(ArrayList<Integer> planesOnTrack, Airplane airplane){
 
         speed = 0;
         speed = pilotDice + coPilotDice;
@@ -104,6 +118,9 @@ public class Engine {
 
     public int getSpeed() {
         return speed;
+    }
+    public int getPilotDice(){
+        return pilotDice;
     }
 
     // setters
