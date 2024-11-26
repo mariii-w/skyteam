@@ -24,6 +24,6 @@ public class Altitude{
         }
         
         public void setAltitude(int altitude){
-            this.altitude=altitude;
+            this.altitude = altitude;
         }
 }

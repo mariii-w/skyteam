@@ -24,9 +24,6 @@ public class Flap{
             airplane.getEngine().shiftOrangeMarker();
         }
     }
-    public void updateOrangeMarker(){
-
-    }
 
     public boolean[] getFlapsStatus(){
         return flapsStatus;

@@ -26,6 +26,7 @@ public class Engine {
     }
 
     public void adjustSpeed(int pilotDice, int coPilotDice, ArrayList<Integer> planesOnTrack, Airplane airplane){
+
         speed = 0;
         speed = pilotDice + coPilotDice;
 
@@ -50,7 +51,7 @@ public class Engine {
         if(speed < blueMarker){
             System.out.println("Plane does not move.");
         }
-        else if(speed >= blueMarker && speed < orangeMarker){
+        else if(speed >= blueMarker && speed <= orangeMarker){
             currentPosition++;
             if (checkPlanesOnTrack(planesOnTrack, currentPosition)) {
                 System.out.println("Plane moves 1 step. Current position: " + currentPosition);
@@ -108,10 +109,10 @@ public class Engine {
     // setters
 
     public void setBlueMarker(int blueMarker){
-        this.blueMarker=blueMarker;
+        this.blueMarker = blueMarker;
     }
     
     public void setOrangeMarker(int orangeMarker){
-        this.orangeMarker=orangeMarker;
+        this.orangeMarker = orangeMarker;
     }
 }

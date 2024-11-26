@@ -25,8 +25,8 @@ public class Airplane {
         engine.adjustSpeed(pilotDice, coPilotDice, planesOnTrack, this);
     }
 
-    public void adjustTilt(){
-
+    public void adjustTilt(int pilotDice, int coPilotDice){
+        axis.adjustTilt(pilotDice, coPilotDice);
     }
 
     public void deployBrakes(int pilotInput){

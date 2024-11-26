@@ -20,9 +20,6 @@ public class Brake {
             redMarker = pilotInput;
         }
     }
-    public void brakeLastRound(){
-
-    }
     
     public void setRedMarker(int redMarker){
         this.redMarker=redMarker;
