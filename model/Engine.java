@@ -26,6 +26,7 @@ public class Engine {
     }
 
     public void adjustSpeed(int pilotDice, int coPilotDice, ArrayList<Integer> planesOnTrack, Airplane airplane){
+        speed = 0;
         speed = pilotDice + coPilotDice;
 
         System.out.println("Speed adjusted to: " +  speed);
@@ -98,6 +99,10 @@ public class Engine {
 
     public int getDistanceToAirport(){
         return distanceToAirport;
+    }
+
+    public int getSpeed() {
+        return speed;
     }
 
     // setters

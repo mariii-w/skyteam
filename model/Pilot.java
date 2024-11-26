@@ -4,8 +4,8 @@ public class Pilot extends Player{
 
     public Pilot(String name, Airplane airplane){
         super(name, "Pilot");
-        this.airplane=airplane;
-        radio = new Radio("1");
+        this.airplane = airplane;
+        radio = new Radio(1);
     }
 
     public void activateLandingGear(int diceValue){

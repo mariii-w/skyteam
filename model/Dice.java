@@ -6,15 +6,16 @@ public class Dice {
     private int value;
 
 
-    public int[] rollDice() {
+    public int rollDice() {
        Random random = new Random();
-        return random.nextInt(6) + 1;
-
+       value = random.nextInt(6) + 1;
+       return value;
     }
 
-    public void reRollDice(int n) {
-        int randomDiceValue = (int) ((Math.random() * 6) +1);
-        diceValues[n] = randomDiceValue;
+    public int reRollDice() {
+        Random random = new Random();
+        value = random.nextInt(6) + 1;
+        return value;
     }
 
     public int getDiceValue() {

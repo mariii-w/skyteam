@@ -4,7 +4,7 @@ public class Brake {
     private boolean [] brakeStatus;
 
     public Brake(){
-        redMarker = 2;
+        redMarker = 0;
         brakeStatus = new boolean[3];
     }
 

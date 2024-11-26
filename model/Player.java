@@ -11,26 +11,27 @@ public abstract class Player {
     public Player(String name, String role){
         this.name = name;
         this.role = role;
-        coffeeTokens = new Token("Coffee");
+        coffeeTokens = new Token("Coffee", 0);
         dices = new ArrayList<>();
 
         for (int i = 0; i < 4; i++) {
             Dice dice = new Dice(); 
-            dice.roll();             
+            dice.rollDice();
             dices.add(dice);
         }
     }
 
 
-    public void placeDice(int diceValue, int Placeholder){
-
+    public <T> void placeDice(int diceValue, T instance, java.util.function.Consumer<T> setter){
+        setter.accept(instance);
     }
 
     public ArrayList<Dice> getDices(){
         return dices;
     }
 
-    public boolean placeDice(Player player, Placeholder placeholder , int placePos, int numthDice){
+
+    // public boolean placeDice(Player player, Placeholder placeholder , int placePos, int numthDice){
         /*
         if(placeholder.name.equals("gear")){
             System.out.println("Checking conditions for landing gear:");
@@ -51,7 +52,7 @@ public abstract class Player {
 
              */
 
-        if(placeholder.requiredRole.equals("none")  && placeholder.placedDice[placePos] == -1){
+        /*if(placeholder.requiredRole.equals("none")  && placeholder.placedDice[placePos] == -1){
             placeholder.placedDice[placePos] = player.dice[numthDice];
             System.out.println("Dice placed successfully in " + placeholder.name);
             System.out.println("Dice placed successfully in " + placeholder.name);
@@ -98,7 +99,6 @@ public abstract class Player {
         System.out.println("Role: " + player.role + ", Required Role: " + placeholder.requiredRole);
         System.out.println("Placed Dice at position " + placePos + ": " + placeholder.placedDice[placePos]);
         return false;
-
-
     }
+    */
 }

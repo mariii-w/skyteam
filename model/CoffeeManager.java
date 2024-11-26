@@ -1,3 +1,4 @@
+package model;
 class CoffeeManager{
     private int coffeeFields;
 

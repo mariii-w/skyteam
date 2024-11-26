@@ -7,7 +7,7 @@ public class CoPilot extends Player{
     public CoPilot(String name, Airplane airplane){
         super(name, "CoPilot");
         this.airplane=airplane;
-        radio = new Radio("2");
+        radio = new Radio(2);
     }
 
     public void useRadio(int currentPosition){
