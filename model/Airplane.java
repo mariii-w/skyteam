@@ -76,6 +76,7 @@ public class Airplane {
     public boolean checkRoundConditions(){
         // Check for the conditions for that specific round using boolean outputs.
         if(axis.getCurrentTilt() == -1) return false;
+        if(!engine.checkWinLossConditionForEngine(this, radio.getPlanesOnTrack())) return false;
         return true;
     }
 }
