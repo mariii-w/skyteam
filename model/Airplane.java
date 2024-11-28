@@ -73,7 +73,7 @@ public class Airplane {
         return coffee;
     }
 
-    public boolean checkRoundConditions(){
+    public boolean checkAirplaneConditions(){
         // Check for the conditions for that specific round using boolean outputs.
         if(axis.getCurrentTilt() == -1) return false;
         if(!engine.checkWinLossConditionForEngine(this, radio.getPlanesOnTrack())) return false;
