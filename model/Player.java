@@ -35,17 +35,7 @@ public abstract class Player {
 
 
     // public boolean placeDice(Player player, Placeholder placeholder , int placePos, int numthDice){
-        /*
-        if(placeholder.name.equals("gear")){
-            System.out.println("Checking conditions for landing gear:");
-            System.out.println("Dice value: " + diceValue);
-            System.out.println("Required value at position " + position + ": " + placeholder.requiredDiceValue[position]);
-            System.out.println("Role: " + role + ", Required Role: " + placeholder.requiredRole);
-            System.out.println("Placed Dice at position " + position + ": " + placeholder.placedDice[position]);
-        }
-        return "yeah";
-
-         */
+    
            /*
             System.out.println("Dice placed successfully in " + placeholder.name);
             System.out.println("Dice value: " + player.dice[numthDice]);

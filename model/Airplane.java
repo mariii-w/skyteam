@@ -10,6 +10,8 @@ public class Airplane {
     private LandingGear landingGears;
     private Flap flaps;
     private Brake brakes;
+    private Radio radio;
+    private Dice dice;
 
     public Airplane(){
         altitude = new Altitude();
@@ -70,5 +72,10 @@ public class Airplane {
     public CoffeeManager getCoffee(){
         return coffee;
     }
-    
+
+    public boolean checkRoundConditions(){
+        // Check for the conditions for that specific round using boolean outputs.
+        if(axis.getCurrentTilt() == -1) return false;
+        return true;
+    }
 }

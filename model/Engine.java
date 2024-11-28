@@ -38,7 +38,58 @@ public class Engine {
     public void shiftOrangeMarker(){
         orangeMarker++;
     }
+    public void adjustSpeed(ArrayList<Integer> planeOnTrack, Airplane airplane){
+        speed = 0;
+        speed = pilotDice+coPilotDice;
+        System.out.println("Speed adjusted to: " +  speed);
+        updatePosition(planeOnTrack);
+    }
 
+    public boolean updatePosition(ArrayList<Integer> planesOnTrack){
+        if (speed < blueMarker) {
+        System.out.println("Plane does not move.");
+        return true;
+    } else if (speed >= blueMarker && speed <= orangeMarker) {
+        // Move 1 step
+        if (checkPlanesOnTrack(planesOnTrack, currentPosition + 1)) {
+            currentPosition++;
+            System.out.println("Plane moves 1 step. Current position: " + currentPosition);
+            return true;
+        } else {
+            System.out.println("There were planes on your track. You crashed.");
+            return false;
+        } 
+
+    } else if (speed > orangeMarker) {
+        // Move 2 steps
+        if (checkPlanesOnTrack(planesOnTrack, currentPosition + 1) &&
+            checkPlanesOnTrack(planesOnTrack, currentPosition + 2)) {
+            currentPosition += 2;
+            System.out.println("Plane moves 2 steps. Current position: " + currentPosition);
+            return true;
+        } else {
+            System.out.println("There were planes on your track. You crashed.");
+            return false;
+        }
+    }
+    return false;
+    }
+
+    public boolean checkWinLossConditionForEngine(Airplane airplane, ArrayList<Integer> planesOnTrack){
+        int altitude = airplane.getAltitude().getAltitudeValue();
+         if (altitude == 0 && currentPosition < distanceToAirport) {
+            System.out.println("You crash-landed before reaching the airport!");
+            return false;
+        }
+
+        if (currentPosition == distanceToAirport && speed >= blueMarker) {
+            System.out.println("You lost! You overshoot the airport.");
+            return false;  
+        }
+        if(!updatePosition(planesOnTrack)) return false;
+        return true;
+    }
+/*
     public void adjustSpeed(ArrayList<Integer> planesOnTrack, Airplane airplane){
 
         speed = 0;
@@ -48,6 +99,8 @@ public class Engine {
 
         adjustPosition(planesOnTrack, airplane.getAltitude().getAltitudeValue());
     }
+    
+
 
     public void adjustPosition(ArrayList<Integer> planesOnTrack, int altitude){
 
@@ -95,6 +148,8 @@ public class Engine {
         } 
         
     }
+    */
+    
 
     public boolean checkPlanesOnTrack(ArrayList<Integer> planesOnTrack, int currentPosition){
        if(planesOnTrack.get(currentPosition) != 0){
@@ -135,4 +190,6 @@ public class Engine {
     public void setOrangeMarker(int orangeMarker){
         this.orangeMarker = orangeMarker;
     }
+
+
 }
