@@ -18,6 +18,8 @@ public class Round {
     }
 
     public void playRound(){
+        coPilot.rerollDice();
+        pilot.rerollDice();
         while(turnsLeft > 0){
             playTurn();
             if (currentPlayerIndex == 1) {
@@ -64,7 +66,7 @@ public class Round {
 
     public boolean checkRoundConditions(){
         // Check for the conditions for that specific round using boolean outputs.
-        airplane.checkAirplaneConditions();
+        if(!airplane.checkAirplaneConditions()) return false;
         return true;
     }
 }

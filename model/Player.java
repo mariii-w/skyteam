@@ -21,6 +21,15 @@ public abstract class Player {
         }
     }
 
+    public void rerollDice(){
+        dices = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            Dice dice = new Dice();
+            dice.rollDice();
+            dices.add(dice);
+        }
+    }
+
 
     public abstract void placeDice(int diceValue, String playerInput);
 

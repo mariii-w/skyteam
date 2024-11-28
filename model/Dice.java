@@ -40,8 +40,5 @@ public class Dice {
     public int getDiceValue() {
         return value;
     }
-    public void resetDice(){
-        value=0;
-    }
 
 }
