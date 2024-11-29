@@ -73,10 +73,14 @@ public class Airplane {
         return coffee;
     }
 
-    public boolean checkAirplaneConditions(){
-        // Check for the conditions for that specific round using boolean outputs.
-        if(axis.getCurrentTilt() == -1) return false;
-        if(!engine.checkWinLossConditionForEngine(this, radio.getPlanesOnTrack())) return false;
+    public boolean checkAirplaneConditions(){ //checking for every Round, not end Round (we have a seperate function)
+        if(axis.getCurrentTilt() == -1){ 
+            System.out.println("The plane has spun and crashed!");
+            return false;
+        }
+        if(!engine.checkWinLossConditionForEngine(radio.getPlanesOnTrack())){
+            return false;
+        }
         return true;
     }
 }

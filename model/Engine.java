@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Engine {
     private int currentPosition;
-    private int distanceToAirport;
+    private int airportLocation;
     private int speed;
     private int blueMarker;
     private int orangeMarker;
@@ -14,7 +14,7 @@ public class Engine {
 
     public Engine(){
         currentPosition = 0;
-        distanceToAirport = 6;
+        airportLocation = 6;
         speed = 0;
         blueMarker = 5;
         orangeMarker = 9;
@@ -72,21 +72,28 @@ public class Engine {
             return false;
         }
     }
-    return false;
+        return false;
     }
 
-    public boolean checkWinLossConditionForEngine(Airplane airplane, ArrayList<Integer> planesOnTrack){
-        int altitude = airplane.getAltitude().getAltitudeValue();
-         if (altitude == 0 && currentPosition < distanceToAirport) {
-            System.out.println("You crash-landed before reaching the airport!");
-            return false;
+    public boolean checkPlanesOnTrack(ArrayList<Integer> planesOnTrack, int currentPosition){
+        if(planesOnTrack.get(currentPosition) != 0){
+         System.out.println("There were planes on your track. You crashed.");
+         return false;
         }
+        else{
+         return true;
+        }
+     }
 
-        if (currentPosition == distanceToAirport && speed >= blueMarker) {
+    public boolean checkWinLossConditionForEngine(ArrayList<Integer> planesOnTrack){
+
+        if (currentPosition == airportLocation && speed >= blueMarker) {
             System.out.println("You lost! You overshoot the airport.");
             return false;  
         }
-        if(!updatePosition(planesOnTrack)) return false;
+        if(!updatePosition(planesOnTrack)) {
+            return false;
+        }
         return true;
     }
 /*
@@ -151,15 +158,7 @@ public class Engine {
     */
     
 
-    public boolean checkPlanesOnTrack(ArrayList<Integer> planesOnTrack, int currentPosition){
-       if(planesOnTrack.get(currentPosition) != 0){
-        System.out.println("There were planes on your track. You crashed.");
-        return false;
-       }
-       else{
-        return true;
-       }
-    }
+    
 
     //getters
 
@@ -167,8 +166,8 @@ public class Engine {
         return currentPosition;
     }
 
-    public int getDistanceToAirport(){
-        return distanceToAirport;
+    public int getAirportLocation(){
+        return airportLocation;
     }
 
     public int getSpeed() {

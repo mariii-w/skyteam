@@ -114,8 +114,12 @@ public class Round {
     }
 
     public boolean checkRoundConditions(){
-        // Check for the conditions for that specific round using boolean outputs.
-        if(!airplane.checkAirplaneConditions()) return false;
-        return true;
+
+        if(!pilot.hasDicesOnRequiredFields() && !pilot.hasDicesOnRequiredFields())
+            return false;
+        if(!airplane.checkAirplaneConditions())
+            return false;
+        else
+            return true;
     }
 }

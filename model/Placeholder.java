@@ -1,8 +1,6 @@
 package model;
 
-// Maybe we can use this class to initialise each component like engine, flaps, gears etc. and then target respective slot
-// by making those slots arraylists instead of arrays. Although we can also work with arrays here. Just target it using int.
-// we can further use that int in an argument.
+// I'm leaving it in case we need it(testing doesn't work with current setup) but rn we are not using it
 public class Placeholder {
     public String name;
     public String requiredRole;

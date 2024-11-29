@@ -9,9 +9,10 @@ public abstract class Player {
     protected ArrayList<Dice> dices;
     protected Airplane airplane;
 
-    public Player(String name, String role){
+    public Player(String name, String role, Airplane airplane){
         this.name = name;
         this.role = role;
+        this.airplane = airplane;
         coffeeTokens = new Token("Coffee", 0);
         dices = new ArrayList<>();
 
@@ -42,19 +43,7 @@ public abstract class Player {
         System.out.println();
     }
 
-    public ArrayList<Dice> getDices(){
-        return dices;
-    }
-
-    public ArrayList<Dice> getUnassignedDice() {
-        ArrayList<Dice> unassignedDices = new ArrayList<>();
-        for (Dice dice : dices) {
-            if (!dice.isAssigned()) {  // Assuming the 'isAssigned' method checks the status
-                unassignedDices.add(dice);
-            }
-        }
-        return unassignedDices;
-    }
+    
 
     public void useRerollToken() {
         if (hasRerollToken()) {
@@ -95,6 +84,20 @@ public abstract class Player {
 
     public boolean hasRerollToken() {
         return airplane.getAltitude().getRerollToken().getQuantity() > 0;
+    }
+
+    public ArrayList<Dice> getDices(){
+        return dices;
+    }
+
+    public ArrayList<Dice> getUnassignedDice() {
+        ArrayList<Dice> unassignedDices = new ArrayList<>();
+        for (Dice dice : dices) {
+            if (!dice.isAssigned()) {  // Assuming the 'isAssigned' method checks the status
+                unassignedDices.add(dice);
+            }
+        }
+        return unassignedDices;
     }
 
 

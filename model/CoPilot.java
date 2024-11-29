@@ -5,7 +5,7 @@ public class CoPilot extends Player{
     private Radio radio;
 
     public CoPilot(String name, Airplane airplane){
-        super(name, "CoPilot");
+        super(name, "CoPilot", airplane);
         this.airplane=airplane;
         radio = new Radio(2);
     }
@@ -92,8 +92,15 @@ public class CoPilot extends Player{
 
         radio.useRadio(currentPosition, diceValue, chosenField); //assuming the first dice is put on radio field.., will change this later
     }
+
+    public boolean hasDicesOnRequiredFields(){
+        return airplane.getEngine().getCoPilotDice() != 0 && airplane.getAxis().getCoPilotDice() != 0;
+    } 
     
     public void adjustFlaps(int diceValue){
         airplane.getFlaps().deployFlaps(diceValue, airplane);
+    }
+    public Radio getRadio(){
+        return radio;
     }
 }

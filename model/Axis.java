@@ -11,13 +11,11 @@ public class Axis {
     }
 
     public void adjustTilt(int pilotDice, int coPilotDice){
-        
+
         int difference = pilotDice - coPilotDice;
         currentTilt += difference; 
 
         if (currentTilt < 1 || currentTilt > 5) {
-
-            System.out.println("The plane has spun and crashed!");
             currentTilt = -1;
 
         } else {

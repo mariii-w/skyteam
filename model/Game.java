@@ -61,16 +61,27 @@ public class Game{
     }
 
     public void nextRound(){
+
         boolean stillAlive = currentRound.checkRoundConditions();
 
         if(stillAlive && currentRoundNumber < 7){
         currentRoundNumber++;
         pilot.rerollDice();
         coPilot.rerollDice();
+        pilot.getRadio().resetFields();
+        coPilot.getRadio().resetFields();
         airplane.getAltitude().adjustAltitude(currentRoundNumber);
         startRound();
         }
         else{
+            currentRoundNumber++;
+            pilot.rerollDice();
+            coPilot.rerollDice();
+            airplane.getAltitude().adjustAltitude(currentRoundNumber);
+            startRound();
+            
+            
+            System.out.println("Final round completed. Ending the game.");
             endGame();
         }
     }
@@ -86,28 +97,33 @@ public class Game{
 
     public boolean checkWinningConditions(Game game){
 
-        if(airplane.getEngine().getDistanceToAirport() !=0 ){
+        if(airplane.getEngine().getCurrentPosition() !=6 ){
+            System.out.println("You crash-landed before reaching the airport!");
             return false;
         }
 
-        if(airplane.getAxis().getCurrentTilt() != 0){
+        if(airplane.getAxis().getCurrentTilt() != 3){
+            System.out.println("The plane spun around and crashed!");
             return false;
         }
 
         for(boolean gear: airplane.getLandingGears().getLandingGearStatus()){
             if(!gear){
+                System.out.println("Pilot didn't deploy all landing gears.");
                 return false;
             }
         }
 
         for(boolean flap: airplane.getFlaps().getFlapsStatus()){
             if(!flap){
+                System.out.println("CoPilot didn't activate all flaps.");
                 return false;
             }
         }
 
         int airplaneSpeed = airplane.getEngine().getSpeed();
         if (airplaneSpeed > airplane.getBrakes().getRedMarker()){
+            System.out.println("Your speed had to be lower than the brake value. You crashed.");
             return false;
         }
 

@@ -4,8 +4,7 @@ public class Pilot extends Player{
     private Radio radio;
 
     public Pilot(String name, Airplane airplane){
-        super(name, "Pilot");
-        this.airplane = airplane;
+        super(name, "Pilot", airplane);
         radio = new Radio(1);
     }
 
@@ -52,7 +51,7 @@ public class Pilot extends Player{
                 }
                 break;
 
-            case "coffee": //this contains just filling coffee fields, not using coffee tokens
+            case "coffee": 
                 if (airplane.getCoffee().getCoffeeFields()[0] && airplane.getCoffee().getCoffeeFields()[1] && airplane.getCoffee().getCoffeeFields()[2]) {
                     System.out.println("All coffee fields are already filled.");
                 }
@@ -89,11 +88,19 @@ public class Pilot extends Player{
                 }
     }
 
+    public boolean hasDicesOnRequiredFields(){
+        return airplane.getEngine().getPilotDice() != 0 && airplane.getAxis().getPilotDice() != 0;
+    } 
+
     public void activateLandingGear(int diceValue){
         airplane.getLandingGears().deployLandingGear(diceValue, airplane);
     }
 
     public void applyBrakes(int diceValue){
         airplane.getBrakes().deployBrakes(diceValue);
+    }
+
+    public Radio getRadio(){
+        return radio;
     }
 }
