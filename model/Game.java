@@ -75,14 +75,22 @@ public class Game{
 
         pilot.getRadio().resetFields();
         coPilot.getRadio().resetFields();
-        
+
         airplane.getAltitude().adjustAltitude(currentRoundNumber);
         startRound();
         }
         else{
             currentRoundNumber++;
+
+            pilot.resetDiceAssignments();
+            coPilot.resetDiceAssignments();
+
             pilot.rerollDice();
             coPilot.rerollDice();
+
+            pilot.getRadio().resetFields();
+            coPilot.getRadio().resetFields();
+            
             airplane.getAltitude().adjustAltitude(currentRoundNumber);
             startRound();
             
