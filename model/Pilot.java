@@ -12,12 +12,6 @@ public class Pilot extends Player{
     public void placeDice(int diceValue, String playerInput) {
         boolean validPlacement = false;
         //to track if they both put dice on their field so i can call the mutual function
-        boolean pilotPlacedEngine = false;
-        boolean coPilotPlacedEngine = false;
-    
-        
-        boolean pilotPlacedAxis = false;
-        boolean coPilotPlacedAxis = false;
 
         while (!validPlacement) {
             switch (playerInput.toLowerCase()) {
@@ -26,7 +20,6 @@ public class Pilot extends Player{
                         System.out.println("Cannot place dice on the Engine. It's already occupied.");
                     } else {
                         airplane.getEngine().placePilotDice(diceValue);
-                        pilotPlacedEngine = true;
                         validPlacement = true;
                     }
                     if(airplane.getEngine().getCoPilotDice()!=0){
