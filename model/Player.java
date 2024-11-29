@@ -33,74 +33,30 @@ public abstract class Player {
 
     public abstract void placeDice(int diceValue, String playerInput);
 
-    
-   /*  public <T> void placeDice(int diceValue, T instance, java.util.function.Consumer<T> setter){
-        setter.accept(instance);
-    } */
+    public void displayUnassignedDice() {
+        System.out.println("Unassigned dices: ");
+        for (int i = 0; i < dices.size(); i++) {
+            Dice dice = dices.get(i);
+            if (!dice.isAssigned()) {  // check if the dice is unassigned
+                System.out.println(dice.getDiceValue() + " ");
+            }
+        }
+        System.out.println();
+    }
 
     public ArrayList<Dice> getDices(){
         return dices;
     }
-
-
-    // public boolean placeDice(Player player, Placeholder placeholder , int placePos, int numthDice){
     
-           /*
-            System.out.println("Dice placed successfully in " + placeholder.name);
-            System.out.println("Dice value: " + player.dice[numthDice]);
-            System.out.println("Required value at position " + placePos + ": " + placeholder.requiredDiceValue[placePos]);
-            System.out.println("Role: " + role + ", Required Role: " + placeholder.requiredRole);
-            System.out.println("Placed Dice at position " + placePos + ": " + placeholder.placedDice[placePos]);
-
-             */
-
-        /*if(placeholder.requiredRole.equals("none")  && placeholder.placedDice[placePos] == -1){
-            placeholder.placedDice[placePos] = player.dice[numthDice];
-            System.out.println("Dice placed successfully in " + placeholder.name);
-            System.out.println("Dice placed successfully in " + placeholder.name);
-            System.out.println("Dice value: " + player.dice[numthDice]);
-            System.out.println("Required value at position " + placePos + ": " + placeholder.requiredDiceValue[placePos]);
-            System.out.println("Role: " + player.role + ", Required Role: " + placeholder.requiredRole);
-            System.out.println("Placed Dice at position " + placePos + ": " + placeholder.placedDice[placePos]);
-            return true;
+    public ArrayList<Dice> getUnassignedDice() {
+        ArrayList<Dice> unassignedDices = new ArrayList<>();
+        for (Dice dice : dices) {
+            if (!dice.isAssigned()) {  // Assuming the 'isAssigned' method checks the status
+                unassignedDices.add(dice);
+            }
         }
-        if(placeholder.name.equals("gear") && (player.dice[numthDice]==placeholder.requiredDiceValue[placePos] || player.dice[numthDice]==placeholder.requiredDiceValue[placePos] -1 ) && player.role.equals(placeholder.requiredRole) &&  placeholder.placedDice[placePos] == -1){
-            placeholder.placedDice[placePos] = player.dice[numthDice];
-            System.out.println("Dice placed successfully in " + placeholder.name);
-            System.out.println("Dice placed successfully in " + placeholder.name);
-            System.out.println("Dice value: " + player.dice[numthDice]);
-            System.out.println("Required value at position " + placePos + ": " + placeholder.requiredDiceValue[placePos]);
-            System.out.println("Role: " + player.role + ", Required Role: " + placeholder.requiredRole);
-            System.out.println("Placed Dice at position " + placePos + ": " + placeholder.placedDice[placePos]);
-            return true;
-        }
-
-        if(placeholder.name.equals("flaps") && player.role.equals(placeholder.requiredRole) && placeholder.placedDice[placePos] == -1 && (player.dice[numthDice]==placeholder.requiredDiceValue[placePos] || player.dice[numthDice]==placeholder.requiredDiceValue[placePos] -1 )){
-
-            placeholder.placedDice[placePos] = player.dice[numthDice];
-            System.out.println("Dice placed successfully in " + placeholder.name);
-            System.out.println("Dice value: " + player.dice[numthDice]);
-            System.out.println("Required value at position " + placePos + ": " + placeholder.requiredDiceValue[placePos]);
-            System.out.println("Role: " + player.role + ", Required Role: " + placeholder.requiredRole);
-            System.out.println("Placed Dice at position " + placePos + ": " + placeholder.placedDice[placePos]);
-            return true;
-        }
-        if(placeholder.name.equals("break") && player.role.equals(placeholder.requiredRole) && placeholder.placedDice[placePos] == -1 && player.dice[numthDice]==placeholder.requiredDiceValue[placePos]){
-            placeholder.placedDice[placePos] = player.dice[numthDice];
-            System.out.println("Dice placed successfully in " + placeholder.name);
-            System.out.println("Dice placed successfully in " + placeholder.name);
-            System.out.println("Dice value: " + player.dice[numthDice]);
-            System.out.println("Required value at position " + placePos + ": " + placeholder.requiredDiceValue[placePos]);
-            System.out.println("Role: " + player.role + ", Required Role: " + placeholder.requiredRole);
-            System.out.println("Placed Dice at position " + placePos + ": " + placeholder.placedDice[placePos]);
-            return true;
-        }
-        System.out.println("Invalid placeholder name: " + placeholder.name);
-        System.out.println("Dice value: " + player.dice[numthDice]);
-        System.out.println("Required value at position " + placePos + ": " + placeholder.requiredDiceValue[placePos]);
-        System.out.println("Role: " + player.role + ", Required Role: " + placeholder.requiredRole);
-        System.out.println("Placed Dice at position " + placePos + ": " + placeholder.placedDice[placePos]);
-        return false;
+        return unassignedDices;
     }
-    */
+
+
 }

@@ -11,16 +11,17 @@ public class Axis {
     }
 
     public void adjustTilt(int pilotDice, int coPilotDice){
-        if(pilotDice > coPilotDice){
-            currentTilt --;
-        } else if (pilotDice < coPilotDice) {
-            currentTilt ++;
-        }
+        
+        int difference = pilotDice - coPilotDice;
+        currentTilt += difference; 
 
         if (currentTilt < 1 || currentTilt > 5) {
+
+            System.out.println("The plane has spun and crashed!");
             currentTilt = -1;
-            // If ever -1 it means plane was tilted 90 degrees and you loose the game.
-            // Always check for current tilt value after calling adjustTilt method.
+
+        } else {
+            System.out.println("Axis adjusted. Current tilt: " + currentTilt);
         }
     }
 

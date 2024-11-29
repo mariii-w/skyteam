@@ -31,32 +31,55 @@ public class Round {
 
     public void playTurn(){
         Scanner scanner = new Scanner(System.in);
-       if(currentPlayerIndex == 0){
-           System.out.println("It's Pilot's turn.");
-           int dice;
+        //Pilots turn
+       if(currentPlayerIndex == 0){ 
+        System.out.println("It's Pilot's turn.");
+        System.out.println("These are your unassigned dice: ");
+        pilot.displayUnassignedDice();
+
+        int diceIndex = -1;
            do {
-               System.out.println("Choose a dice from range 1-4");
-               dice = scanner.nextInt() + 1;
-           } while (dice < 1 || dice > 4);
+               System.out.println("Choose a dice from range 1-" + pilot.getUnassignedDice().size());
+               diceIndex = scanner.nextInt()-1; //subtracts it by one for index
+           } while (diceIndex < 0 || diceIndex >= pilot.getUnassignedDice().size() ); 
 
-           System.out.println("Choose Placeholder : ");
-           String placeHolder = scanner.next();
+           int selectedDiceValue = pilot.getUnassignedDice().get(diceIndex).getDiceValue();
+           System.out.println("You selected dice value: " + selectedDiceValue);
 
-           pilot.placeDice(pilot.dices.get(dice).getDiceValue(), placeHolder);
+           System.out.println("Where do you want to place your dice?");
+           System.out.println("Available options: engine, axis, radio, landing gears, brake, coffee");
+
+           String playerInput = scanner.next().toLowerCase();
+
+           pilot.placeDice(selectedDiceValue, playerInput);
+
+           pilot.getUnassignedDice().get(diceIndex).assign();
        }
+        //CoPilots turn
        else {
            System.out.println("It's CoPilot's turn.");
-           int dice;
+           System.out.println("These are your unassigned dice: ");
+           coPilot.displayUnassignedDice();
+
+           int diceIndex=-1;
            do {
-               System.out.println("Choose a dice from range 1-4");
-               dice = scanner.nextInt() + 1;
-           } while (dice < 1 || dice > 4);
+               System.out.println("Choose a dice from range 1-" + coPilot.getUnassignedDice().size());
+               diceIndex = scanner.nextInt() - 1; //once again so its zero based
+           } while (diceIndex < 0 || diceIndex >= coPilot.getUnassignedDice().size() );
 
-           System.out.println("Choose Placeholder : ");
-           String placeHolder = scanner.next();
+           int selectedDiceValue = coPilot.getUnassignedDice().get(diceIndex).getDiceValue();
+           System.out.println("You selected dice value: " + selectedDiceValue);
 
-           coPilot.placeDice(coPilot.dices.get(dice).getDiceValue(), placeHolder);
+           System.out.println("Where do you want to place your dice?");
+           System.out.println("Available options: engine, axis, radio, flaps, coffee");
+
+           String playerInput = scanner.next().toLowerCase();
+
+           coPilot.placeDice(selectedDiceValue, playerInput);
+
+           coPilot.getUnassignedDice().get(diceIndex).assign();
         }
+
        }
 
     public void switchPlayer(){

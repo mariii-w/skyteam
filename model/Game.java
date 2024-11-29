@@ -48,14 +48,13 @@ public class Game{
         currentRound = new Round(pilot, coPilot, airplane);
         System.out.println("ROUND : " + currentRoundNumber);
 
-        Scanner scanner = new Scanner(System.in);
-        String input;
+        System.out.println("\nPilot's unassigned dice:");
+        pilot.displayUnassignedDice();  
+        
+        System.out.println("\nCoPilot's unassigned dice:");
+        coPilot.displayUnassignedDice();
 
-        do {
-            System.out.println("Press Y to roll the dices :");
-            input = scanner.nextLine();
-        } while (!input.equalsIgnoreCase("y")); // Repeat until 'y' or 'Y' is entered
-
+       
         currentRound.playRound();
 
         nextRound();

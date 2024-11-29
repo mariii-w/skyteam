@@ -5,6 +5,7 @@ import java.util.Random;
 
 public class Dice {
     private int value;
+    private boolean assigned;
 
 
     public int rollDice() {
@@ -39,6 +40,17 @@ public class Dice {
     }
     public int getDiceValue() {
         return value;
+    }
+    public boolean isAssigned() {
+        return assigned;
+    }
+
+    public void assign() {
+        this.assigned = true;
+    }
+
+    public void unassign() {
+        this.assigned = false;
     }
 
 }
