@@ -10,8 +10,7 @@ public class Airplane {
     private LandingGear landingGears;
     private Flap flaps;
     private Brake brakes;
-    private Radio radio;
-    private Dice dice;
+    private ArrayList<Integer> planesOnTrack;
 
     public Airplane(){
         altitude = new Altitude();
@@ -21,16 +20,23 @@ public class Airplane {
         brakes = new Brake();
         flaps = new Flap();
         coffee = new CoffeeManager();
+        planesOnTrack= new ArrayList<>();
+
+        planesOnTrack.add(0);  //7 fields to airport, each index is position and contains the number of planes on it, this is the original game track
+        planesOnTrack.add(0);
+        planesOnTrack.add(1);
+        planesOnTrack.add(2);
+        planesOnTrack.add(1);
+        planesOnTrack.add(3);
+        planesOnTrack.add(2);
     }
 
-    public void adjustSpeed(int pilotDice, int coPilotDice, ArrayList<Integer> planesOnTrack){
-        engine.placePilotDice(pilotDice);
-        engine.placeCoPilotDice(coPilotDice);
-        engine.adjustSpeed(planesOnTrack, this);
+    public void adjustSpeed(){
+        engine.adjustSpeed(planesOnTrack);
     }
 
-    public void adjustTilt(int pilotDice, int coPilotDice){
-        axis.adjustTilt(pilotDice, coPilotDice);
+    public void adjustTilt(){
+        axis.adjustTilt();
     }
 
     public void deployBrakes(int pilotInput){
@@ -45,9 +51,20 @@ public class Airplane {
         flaps.deployFlaps(coPilotInput, this);
     }
 
-    public void useCoffeeTokenAndAdjust(){
-
+    public void fillCoffeeFields(){
+        coffee.fillCoffeeFields();
     }
+    public boolean checkAirplaneConditions(){ //checking for every Round, not end Round (we have a seperate function)
+        if(axis.getCurrentTilt() == -1){ 
+            System.out.println("The plane has spun and crashed!");
+            return false;
+        }
+        if(!engine.checkWinLossConditionForEngine(planesOnTrack)){
+            return false;
+        }
+        return true;
+    }
+    //getters and setters
     public Engine getEngine(){
         return engine;
     }
@@ -72,15 +89,9 @@ public class Airplane {
     public CoffeeManager getCoffee(){
         return coffee;
     }
-
-    public boolean checkAirplaneConditions(){ //checking for every Round, not end Round (we have a seperate function)
-        if(axis.getCurrentTilt() == -1){ 
-            System.out.println("The plane has spun and crashed!");
-            return false;
-        }
-        if(!engine.checkWinLossConditionForEngine(radio.getPlanesOnTrack())){
-            return false;
-        }
-        return true;
+    public ArrayList<Integer> getPlanesOnTrack(){
+        return planesOnTrack;
     }
+
+   
 }

@@ -66,10 +66,16 @@ public class Game{
 
         if(stillAlive && currentRoundNumber < 7){
         currentRoundNumber++;
+
+        pilot.resetDiceAssignments();
+        coPilot.resetDiceAssignments();
+
         pilot.rerollDice();
         coPilot.rerollDice();
+
         pilot.getRadio().resetFields();
         coPilot.getRadio().resetFields();
+        
         airplane.getAltitude().adjustAltitude(currentRoundNumber);
         startRound();
         }

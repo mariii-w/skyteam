@@ -10,7 +10,7 @@ public class Axis {
         coPilotDice = 0; 
     }
 
-    public void adjustTilt(int pilotDice, int coPilotDice){
+    public void adjustTilt(){
 
         int difference = pilotDice - coPilotDice;
         currentTilt += difference; 

@@ -19,6 +19,7 @@ public abstract class Player {
         for (int i = 0; i < 4; i++) {
             Dice dice = new Dice(); 
             dice.rollDice();
+            dice.unassign();  //so each dice is marked as unassigned(not placed initially)
             dices.add(dice);
         }
     }
@@ -82,10 +83,16 @@ public abstract class Player {
         } 
     }
 
+    public void resetDiceAssignments() {
+        for (Dice dice : dices) {
+            dice.unassign();  
+        }
+        System.out.println("All dice have been reset to unassigned.");
+    }
+    
     public boolean hasRerollToken() {
         return airplane.getAltitude().getRerollToken().getQuantity() > 0;
     }
-
     public ArrayList<Dice> getDices(){
         return dices;
     }
@@ -93,7 +100,7 @@ public abstract class Player {
     public ArrayList<Dice> getUnassignedDice() {
         ArrayList<Dice> unassignedDices = new ArrayList<>();
         for (Dice dice : dices) {
-            if (!dice.isAssigned()) {  // Assuming the 'isAssigned' method checks the status
+            if (!dice.isAssigned()) {  
                 unassignedDices.add(dice);
             }
         }

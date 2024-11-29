@@ -1,6 +1,6 @@
 package model;
 
-// I'm leaving it in case we need it(testing doesn't work with current setup) but rn we are not using it
+// I'm leaving it in case we need it (testing doesn't work with current setup) but rn we are not using it
 public class Placeholder {
     public String name;
     public String requiredRole;

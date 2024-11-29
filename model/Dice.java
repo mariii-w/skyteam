@@ -36,11 +36,12 @@ public class Dice {
             }
         }
 
-
     }
+
     public int getDiceValue() {
         return value;
     }
+    
     public boolean isAssigned() {
         return assigned;
     }

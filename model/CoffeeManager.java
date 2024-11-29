@@ -15,7 +15,6 @@ class CoffeeManager{
             }
         }
     }
-
     public boolean[] getCoffeeFields(){
         return coffeeFields;
     }

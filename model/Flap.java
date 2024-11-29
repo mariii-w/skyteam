@@ -12,7 +12,6 @@ public class Flap{
                 flapsStatus[0] = true;
                 airplane.getEngine().shiftOrangeMarker();
                 System.out.println("Flap 1 is now deployed.");
-                System.out.println("Drag increased by 1 unit.");
             } else {
                 System.out.println("Flap 1 is already deployed");
             }
@@ -23,7 +22,6 @@ public class Flap{
                 flapsStatus[1] = true;
                 airplane.getEngine().shiftOrangeMarker();
                 System.out.println("Flap 2 is now deployed.");
-                System.out.println("Drag increased by 1 unit.");
             } else {
                 System.out.println("Flap 2 is already deployed");
             }
@@ -34,7 +32,6 @@ public class Flap{
                 flapsStatus[2] = true;
                 airplane.getEngine().shiftOrangeMarker();
                 System.out.println("Flap 3 is now deployed.");
-                System.out.println("Drag increased by 1 unit.");
             } else {
                 System.out.println("Flap 3 is already deployed");
             }
@@ -45,7 +42,6 @@ public class Flap{
                 flapsStatus[3] = true;
                 airplane.getEngine().shiftOrangeMarker();
                 System.out.println("Flap 4 is now deployed.");
-                System.out.println("Drag increased by 1 unit.");
             } else {
                 System.out.println("Flap 4 is already deployed");
             }

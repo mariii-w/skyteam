@@ -38,7 +38,7 @@ public class Engine {
     public void shiftOrangeMarker(){
         orangeMarker++;
     }
-    public void adjustSpeed(ArrayList<Integer> planeOnTrack, Airplane airplane){
+    public void adjustSpeed(ArrayList<Integer> planeOnTrack){
         speed = 0;
         speed = pilotDice+coPilotDice;
         System.out.println("Speed adjusted to: " +  speed);
@@ -96,69 +96,6 @@ public class Engine {
         }
         return true;
     }
-/*
-    public void adjustSpeed(ArrayList<Integer> planesOnTrack, Airplane airplane){
-
-        speed = 0;
-        speed = pilotDice + coPilotDice;
-
-        System.out.println("Speed adjusted to: " +  speed);
-
-        adjustPosition(planesOnTrack, airplane.getAltitude().getAltitudeValue());
-    }
-    
-
-
-    public void adjustPosition(ArrayList<Integer> planesOnTrack, int altitude){
-
-        if (altitude == 0 && currentPosition < distanceToAirport) {
-            System.out.println("You crash-landed before reaching the airport!");
-            return;
-        }
-
-        if (currentPosition == distanceToAirport && speed >= blueMarker) {
-            System.out.println("You lost! You overshoot the airport.");
-            return;  
-        }
-        
-
-        if(speed < blueMarker){
-            System.out.println("Plane does not move.");
-        }
-        else if(speed >= blueMarker && speed <= orangeMarker){
-            currentPosition++;
-            if (checkPlanesOnTrack(planesOnTrack, currentPosition)) {
-                System.out.println("Plane moves 1 step. Current position: " + currentPosition);
-            }
-            else{
-                return;
-            }
-        }
-        else if(speed >= orangeMarker){
-            if(checkPlanesOnTrack(planesOnTrack, currentPosition+1) && checkPlanesOnTrack(planesOnTrack, currentPosition+2)){
-            currentPosition += 2;
-            System.out.println("Plane moves 2 steps. Current position: " + currentPosition);
-            }
-            else{
-                return;
-            }
-        }
-
-        if (currentPosition > distanceToAirport) { 
-            currentPosition = distanceToAirport; 
-            System.out.println("You overshoot the plane!");
-            return;
-        }
-
-        if (currentPosition == distanceToAirport) {
-            System.out.println("Plane reached the airport.");
-        } 
-        
-    }
-    */
-    
-
-    
 
     //getters
 
