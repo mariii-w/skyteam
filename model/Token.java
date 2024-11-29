@@ -25,7 +25,6 @@ public class Token {
             if (selectedDice.size() > 0) {
                 for (Dice dice : selectedDice) {
                     dice.rollDice(); 
-                    System.out.println("Rerolled dice with new value: " + dice.getDiceValue());
                 }
     
             } else {

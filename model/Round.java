@@ -34,33 +34,38 @@ public class Round {
        if(currentPlayerIndex == 0){ 
         System.out.println("It's Pilot's turn.");
         
+        boolean tokenUsed = false;
+
         if (pilot.hasRerollToken()) {
             System.out.println("You have a reroll token. Do you want to use it? (yes/no)");
             String pilotReroll = scanner.next().toLowerCase();
 
             if (pilotReroll.equals("yes")) {
                 pilot.useRerollToken();
-                System.out.println("Reroll token used by the Pilot.");
+                pilot.displayUnassignedDice();
+                tokenUsed = true;
             } else{
                 System.out.println("Pilot decided not to use the reroll token.");
             }
 
-            System.out.println("CoPilot, do you want to reroll too?");
+            System.out.println("CoPilot, do you want to reroll too? (yes/no)");
             String coPilotReroll = scanner.next().toLowerCase();
 
             if (coPilotReroll.equals("yes") ) {
                 coPilot.useRerollToken();
-                System.out.println("Reroll token used by the CoPilot.");
+                pilot.displayUnassignedDice();
+                tokenUsed = true;
 
             } else {
                 System.out.println("CoPilot decided not to use the reroll token.");
             }
-        
+            
+            if(tokenUsed){
                 airplane.getAltitude().getRerollToken().setQuantity(airplane.getAltitude().getRerollToken().getQuantity() - 1);
                 System.out.println("Reroll token count reduced. Remaining tokens: " + airplane.getAltitude().getRerollToken().getQuantity());
+            }
         }
 
-        System.out.println("These are your unassigned dice: ");
         pilot.displayUnassignedDice();
 
         int diceIndex = -1;

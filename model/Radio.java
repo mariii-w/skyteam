@@ -30,8 +30,7 @@ public class Radio {
             System.out.println("Field " + chosenField + " is now filled.");
             removePlane(targetPosition, planesOnTrack);
         }
-
-        
+   
     }
 
     public void removePlane(int position, ArrayList<Integer> planesOnTrack){

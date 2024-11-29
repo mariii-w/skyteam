@@ -50,7 +50,6 @@ public abstract class Player {
         if (hasRerollToken()) {
             Scanner scanner = new Scanner(System.in);
 
-            System.out.println("Unassigned dice:");
             displayUnassignedDice();
 
             ArrayList<Dice> selectedDice = new ArrayList<>();
@@ -106,6 +105,7 @@ public abstract class Player {
         }
         return unassignedDices;
     }
+
 
 
 }

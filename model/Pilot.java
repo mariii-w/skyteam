@@ -45,7 +45,7 @@ public class Pilot extends Player{
                     if(airplane.getAxis().getCoPilotDice()!=0){
                         airplane.adjustTilt();
                     }
-                    
+
                     break;
     
                 case "radio":
@@ -81,6 +81,7 @@ public class Pilot extends Player{
                     } else {
                         coffeeTokens.setQuantity(coffeeTokens.getQuantity() + 1);
                         airplane.fillCoffeeFields();
+                        
                         System.out.println("Do you want to use any of your tokens? (yes/no)");
     
                         Scanner scanner = new Scanner(System.in);

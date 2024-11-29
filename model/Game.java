@@ -79,6 +79,9 @@ public class Game{
         airplane.getAltitude().adjustAltitude(currentRoundNumber);
         startRound();
         }
+        else if(!stillAlive){
+            endGame();
+        }
         else{
             currentRoundNumber++;
 
@@ -90,7 +93,6 @@ public class Game{
 
             pilot.getRadio().resetFields();
             coPilot.getRadio().resetFields();
-            
             airplane.getAltitude().adjustAltitude(currentRoundNumber);
             startRound();
             
@@ -101,7 +103,7 @@ public class Game{
     }
 
     public void endGame(){
-        if(checkWinningConditions(this)){
+        if(currentRoundNumber == 7 && checkWinningConditions(this)){
             System.err.println("You won!");
         }
         else{
