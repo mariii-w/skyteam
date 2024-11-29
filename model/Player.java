@@ -1,5 +1,6 @@
 package model;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public abstract class Player {
     protected String name;
@@ -22,11 +23,8 @@ public abstract class Player {
     }
 
     public void rerollDice(){
-        dices = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
-            Dice dice = new Dice();
-            dice.rollDice();
-            dices.add(dice);
+            dices.get(i).rollDice();
         }
     }
 
@@ -47,7 +45,7 @@ public abstract class Player {
     public ArrayList<Dice> getDices(){
         return dices;
     }
-    
+
     public ArrayList<Dice> getUnassignedDice() {
         ArrayList<Dice> unassignedDices = new ArrayList<>();
         for (Dice dice : dices) {
@@ -56,6 +54,47 @@ public abstract class Player {
             }
         }
         return unassignedDices;
+    }
+
+    public void useRerollToken() {
+        if (hasRerollToken()) {
+            Scanner scanner = new Scanner(System.in);
+
+            System.out.println("Unassigned dice:");
+            displayUnassignedDice();
+
+            ArrayList<Dice> selectedDice = new ArrayList<>();
+            String input;
+            
+            while (true) {
+                System.out.println("Enter the dice (by range) you want to reroll (or type 'done' to finish):");
+                input = scanner.nextLine().toLowerCase();
+
+                if (input.equals("done")) {
+                    break; // exit loop
+                }
+
+            try {
+                int diceIndex = Integer.parseInt(input) - 1; 
+
+                    
+                if (diceIndex >= 0 && diceIndex < getUnassignedDice().size()) {
+                    selectedDice.add(getUnassignedDice().get(diceIndex)); 
+                    System.out.println("Dice " + (diceIndex + 1) + " selected.");
+                } else {
+                    System.out.println("Invalid index. Try again.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid index or 'done'.");
+            }
+        }
+            airplane.getAltitude().getRerollToken().useRerollToken(selectedDice);
+        } 
+    }
+
+    public boolean hasRerollToken() {
+        return airplane.getAltitude().getRerollToken().getQuantity() > 0;
     }
 
 

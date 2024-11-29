@@ -65,6 +65,8 @@ public class Game{
 
         if(stillAlive && currentRoundNumber < 7){
         currentRoundNumber++;
+        pilot.rerollDice();
+        coPilot.rerollDice();
         airplane.getAltitude().adjustAltitude(currentRoundNumber);
         startRound();
         }

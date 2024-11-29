@@ -26,4 +26,8 @@ public class Altitude{
         public void setAltitude(int altitude){
             this.altitude = altitude;
         }
+
+        public Token getRerollToken(){
+            return rerollToken;
+        }
 }
