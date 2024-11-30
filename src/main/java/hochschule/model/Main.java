@@ -1,4 +1,4 @@
-package hochschule;
+package hochschule.model;
 
 import hochschule.model.Game;
 
