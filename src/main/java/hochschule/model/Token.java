@@ -42,4 +42,8 @@ public class Token {
     public int getQuantity(){
         return quantity;
     }
+
+    public String getType() {
+        return type;
+    }
 }

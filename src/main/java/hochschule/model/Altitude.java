@@ -10,12 +10,15 @@ public class Altitude{
         }
     
         public void adjustAltitude(int currentRoundNumber){
-            if(currentRoundNumber == 5){
-                altitude-=1000;
-                rerollToken.setQuantity(rerollToken.getQuantity()+1);
-            }
-            else{
-                altitude-=1000;
+            switch (currentRoundNumber) {
+                case 2: setAltitude(5000); break;
+                case 3: setAltitude(4000); break;
+                case 4: setAltitude(3000); break;
+                case 5: setAltitude(2000);
+                        rerollToken.setQuantity(rerollToken.getQuantity()+1); break;
+                case 6: setAltitude(1000); break;
+                case 7: setAltitude(0); break;
+                default: break;
             }
         }
 
@@ -24,7 +27,11 @@ public class Altitude{
         }
         
         public void setAltitude(int altitude){
-            this.altitude = altitude;
+            if (altitude < 6000 && altitude > -1) {
+                this.altitude = altitude;
+            } else {
+                throw new IllegalArgumentException("Altitude cannot be set higher than 5000 and less than 0");
+            }
         }
 
         public Token getRerollToken(){
