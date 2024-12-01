@@ -43,7 +43,11 @@ public class Brake {
     }
     
     public void setRedMarker(int redMarker){
-        this.redMarker=redMarker;
+        if (redMarker > 1 && redMarker < 7) {
+            this.redMarker = redMarker;
+        } else {
+            throw new IllegalArgumentException("Not a valid input");
+        }
     }
 
     public boolean[] getBrakeStatus(){
