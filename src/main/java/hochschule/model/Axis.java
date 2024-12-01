@@ -12,23 +12,34 @@ public class Axis {
 
     public void adjustTilt(){
 
-        int difference = pilotDice - coPilotDice;
-        currentTilt += difference; 
+        if(pilotDice > coPilotDice){
+            currentTilt --;
+        } else if (pilotDice < coPilotDice) {
+            currentTilt ++;
+        }
 
         if (currentTilt < 1 || currentTilt > 5) {
             currentTilt = -1;
-
+            System.out.println("Plane tilted 90 degrees. GAME OVER");
         } else {
             System.out.println("Axis adjusted. Current tilt: " + currentTilt);
         }
     }
 
     public void placePilotDice(int diceValue) {
-        this.pilotDice = diceValue;
+        if (diceValue > 0 && diceValue < 7) {
+            this.pilotDice = diceValue;
+        } else {
+            throw new IllegalArgumentException("Not a valid dice input");
+        }
     }
 
     public void placeCoPilotDice(int diceValue) {
-        this.coPilotDice = diceValue;
+        if (diceValue > 0 && diceValue < 7) {
+            this.coPilotDice = diceValue;
+        } else {
+            throw new IllegalArgumentException("Not a valid dice input");
+        }
     }
 
     public int getPilotDice() {
@@ -42,6 +53,5 @@ public class Axis {
     public int getCurrentTilt(){
         return currentTilt;
     }
-
 
 }
