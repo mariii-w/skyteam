@@ -9,7 +9,7 @@ public class Pilot extends Player{
         radio = new Radio(1);
     }
 
-    public void placeDice(int diceValue, String playerInput) {
+    public void placeDice(int diceValue, String playerInput, int placeHolder) {
         boolean validPlacement = false;
         //to track if they both put dice on their field so i can call the mutual function
 
@@ -52,7 +52,7 @@ public class Pilot extends Player{
                     if (gearStatus[0] && gearStatus[1] && gearStatus[2]) {
                         System.out.println("All landing gear fields are already occupied.");
                     } else {
-                        activateLandingGear(diceValue);
+                        airplane.deployLandingGear(diceValue);
                         validPlacement = true;
                     }
                     break;
@@ -63,7 +63,7 @@ public class Pilot extends Player{
                     if (brakeStatus[0] && brakeStatus[1] && brakeStatus[2]) {
                         System.out.println("All brake fields are already occupied.");
                     } else {
-                        applyBrakes(diceValue);
+                        airplane.deployBrakes(diceValue);
                         validPlacement = true;
                     }
                     break;
@@ -120,14 +120,6 @@ public class Pilot extends Player{
 
     public boolean hasDicesOnRequiredFields(){
         return airplane.getEngine().getPilotDice() != 0 && airplane.getAxis().getPilotDice() != 0;
-    } 
-
-    public void activateLandingGear(int diceValue){
-        airplane.getLandingGears().deployLandingGear(diceValue, airplane);
-    }
-
-    public void applyBrakes(int diceValue){
-        airplane.getBrakes().deployBrakes(diceValue);
     }
 
     public Radio getRadio(){

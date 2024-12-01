@@ -31,7 +31,7 @@ public abstract class Player {
     }
 
 
-    public abstract void placeDice(int diceValue, String playerInput);
+    public abstract void placeDice(int diceValue, String playerInput, int placeHolder);
 
     public void displayUnassignedDice() {
         System.out.println("Unassigned dices: ");

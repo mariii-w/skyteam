@@ -11,7 +11,7 @@ public class CoPilot extends Player{
         radio = new Radio(2);
     }
 
-    public void placeDice(int diceValue, String playerInput) {
+    public void placeDice(int diceValue, String playerInput, int placeHolder) {
         boolean validPlacement = false;
         while (!validPlacement) {
             switch (playerInput.toLowerCase()) {
@@ -50,7 +50,7 @@ public class CoPilot extends Player{
                     if (flapStatus[0] && flapStatus[1] && flapStatus[2] && flapStatus[3]) {
                         System.out.println("All flap fields are already occupied.");
                     } else {
-                        adjustFlaps(diceValue);
+                        airplane.deployFlaps(diceValue, placeHolder);
                         validPlacement = true;
                     }
                     break;
@@ -119,10 +119,7 @@ public class CoPilot extends Player{
     public boolean hasDicesOnRequiredFields(){
         return airplane.getEngine().getCoPilotDice() != 0 && airplane.getAxis().getCoPilotDice() != 0;
     } 
-    
-    public void adjustFlaps(int diceValue){
-        airplane.getFlaps().deployFlaps(diceValue, airplane);
-    }
+
     public Radio getRadio(){
         return radio;
     }

@@ -47,8 +47,8 @@ public class Airplane {
         landingGears.deployLandingGear(pilotInput, this);
     }
 
-    public void deployFlaps(int coPilotInput){
-        flaps.deployFlaps(coPilotInput, this);
+    public void deployFlaps(int coPilotInput, int placeHolder){
+        flaps.deployFlaps(coPilotInput, this, placeHolder);
     }
 
     public void fillCoffeeFields(){

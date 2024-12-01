@@ -81,8 +81,10 @@ public class Round {
            System.out.println("Available options: engine, axis, radio, landing gears, brake, coffee");
 
            String playerInput = scanner.next().toLowerCase();
+           System.out.println("Select Placeholder");
+           int placeHolder = scanner.nextInt();
 
-           pilot.placeDice(selectedDiceValue, playerInput);
+           pilot.placeDice(selectedDiceValue, playerInput, placeHolder);
 
            pilot.getUnassignedDice().get(diceIndex).assign();
        }
@@ -105,8 +107,10 @@ public class Round {
            System.out.println("Available options: engine, axis, radio, flaps, coffee");
 
            String playerInput = scanner.next().toLowerCase();
+           System.out.println("Select Placeholder");
+           int placeHolder = scanner.nextInt();
 
-           coPilot.placeDice(selectedDiceValue, playerInput);
+           coPilot.placeDice(selectedDiceValue, playerInput, placeHolder);
 
            coPilot.getUnassignedDice().get(diceIndex).assign();
         }

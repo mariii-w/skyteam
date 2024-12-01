@@ -6,8 +6,8 @@ public class Flap{
         flapsStatus = new boolean[4];
     }
 
-    public void deployFlaps(int coPilotInput, Airplane airplane){
-        if(coPilotInput == 1 || coPilotInput == 2){
+    public void deployFlaps(int coPilotInput, Airplane airplane, int placeHolder){
+        if((coPilotInput == 1 || coPilotInput == 2) && placeHolder == 0){
             if (!flapsStatus[0]){
                 flapsStatus[0] = true;
                 airplane.getEngine().shiftOrangeMarker();
@@ -15,7 +15,7 @@ public class Flap{
             } else {
                 System.out.println("Flap 1 is already deployed");
             }
-        } else if (coPilotInput == 2 || coPilotInput == 3) {
+        } else if ((coPilotInput == 2 || coPilotInput == 3) && placeHolder == 1) {
             if (!flapsStatus[0]) {
                 System.out.println("Flap 1 should be deployed first");
             } else if (!flapsStatus[1]) {
@@ -25,7 +25,7 @@ public class Flap{
             } else {
                 System.out.println("Flap 2 is already deployed");
             }
-        } else if(coPilotInput == 4 || coPilotInput == 5) {
+        } else if((coPilotInput == 4 || coPilotInput == 5) && placeHolder == 2) {
             if (!flapsStatus[1]) {
                 System.out.println("Flap 2 should be deployed first");
             } else if (!flapsStatus[2]) {
@@ -35,7 +35,7 @@ public class Flap{
             } else {
                 System.out.println("Flap 3 is already deployed");
             }
-        } else if(coPilotInput == 5 || coPilotInput == 6) {
+        } else if((coPilotInput == 5 || coPilotInput == 6) && placeHolder == 3) {
             if (!flapsStatus[2]) {
                 System.out.println("Flap 3 should be deployed first");
             } else if (!flapsStatus[3]) {
