@@ -16,8 +16,8 @@ public class Engine {
         currentPosition = 0;
         airportLocation = 6;
         speed = 0;
-        blueMarker = 5;
-        orangeMarker = 9;
+        blueMarker = 4;
+        orangeMarker = 8;
         pilotDice = 0;  
         coPilotDice = 0;
     }
@@ -49,7 +49,7 @@ public class Engine {
         if (speed < blueMarker) {
         System.out.println("Plane does not move.");
         return true;
-    } else if (speed >= blueMarker && speed <= orangeMarker) {
+        } else if (speed >= blueMarker && speed <= orangeMarker) {
         // Move 1 step
         if (checkPlanesOnTrack(planesOnTrack, currentPosition + 1)) {
             currentPosition++;
@@ -94,6 +94,7 @@ public class Engine {
         if(!updatePosition(planesOnTrack)) {
             return false;
         }
+
         return true;
     }
 
@@ -102,11 +103,6 @@ public class Engine {
     public int getCurrentPosition(){
         return currentPosition;
     }
-
-    public int getAirportLocation(){
-        return airportLocation;
-    }
-
     public int getSpeed() {
         return speed;
     }
@@ -117,15 +113,11 @@ public class Engine {
         return coPilotDice;
     }
 
-    // setters
-
-    public void setBlueMarker(int blueMarker){
-        this.blueMarker = blueMarker;
+    public int getBlueMarker(){
+        return blueMarker;
     }
-    
-    public void setOrangeMarker(int orangeMarker){
-        this.orangeMarker = orangeMarker;
+    public int getOrangeMarker(){
+        return orangeMarker;
     }
-
 
 }
