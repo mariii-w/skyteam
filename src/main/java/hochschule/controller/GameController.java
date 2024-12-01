@@ -1,7 +1,7 @@
 package hochschule.controller;
 
-import model.Airplane;
-import view.GameView;
+import hochschule.model.Airplane;
+import hochschule.view.GameView;
 
 public class GameController {
     private Airplane airplaneModel;
