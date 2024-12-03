@@ -1,15 +1,16 @@
 package hochschule.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Radio {
-    private boolean[] fields;
+    private ArrayList<Field> fields;
     
     public Radio(int numFields){
-        fields=new boolean[numFields];
+        fields = new ArrayList<>();
 
         for (int i = 0; i < numFields; i++) {
-            fields[i] = false;
+            fields.add(new Field("Radio Field " + (i+1), Arrays.asList(1,2,3,4,5,6)));
         }
     }
 
@@ -22,11 +23,12 @@ public class Radio {
             targetPosition = 6;
         }
 
-        if(fields[chosenField]){
-            System.out.println("Field " +  chosenField + " is already filled. ");
-        }
-        else{
-            fields[chosenField]=true;
+        Field selectedField = fields.get(chosenField - 1);
+
+        if (selectedField.isFilled()) {
+            System.out.println("Field " + chosenField + " is already filled.");
+        } else {
+            selectedField.setDiceValue(diceValue);
             System.out.println("Field " + chosenField + " is now filled.");
             removePlane(targetPosition, planesOnTrack);
         }
@@ -46,9 +48,9 @@ public class Radio {
     }
 
 
-    public void resetFields(){           //when we switch to next round
-        for(int i=0; i < fields.length;i++){
-            fields[i]=false;
+    public void resetFields() {
+        for (Field field : fields) {
+            field.resetField();  // This will reset both 'isFilled' and 'placedDice'
         }
     }
    

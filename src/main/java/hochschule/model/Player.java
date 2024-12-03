@@ -106,6 +106,14 @@ public abstract class Player {
         return unassignedDices;
     }
 
+    public Token getCoffeeToken(){
+        return coffeeTokens;
+    }
+
+    public String getName(){
+        return name;
+    }
+
 
 
 }

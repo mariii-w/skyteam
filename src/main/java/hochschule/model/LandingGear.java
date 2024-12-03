@@ -1,39 +1,39 @@
 package hochschule.model;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class LandingGear{
 
-    private boolean [] landingGearStatus;
+    private ArrayList<Field> landingGearFields;
 
     public LandingGear(){
-        landingGearStatus = new boolean[3];
+        landingGearFields = new ArrayList<>();
+
+        landingGearFields.add(new Field("Landing Gear 1", Arrays.asList(1, 2)));
+        landingGearFields.add(new Field("Landing Gear 2", Arrays.asList(3, 4)));
+        landingGearFields.add(new Field("Landing Gear 3", Arrays.asList(5, 6)));
     }
 
-    public void deployLandingGear(int pilotInput, Airplane airplane) {
-        if (pilotInput == 1 || pilotInput == 2) {
-            if (!landingGearStatus[0]) {
-                landingGearStatus[0] = true;
-                airplane.getEngine().shiftBlueMarker();
-            } else {
-                System.out.println("Landing gear field 1 is already occupied.");
-            }
-        } else if (pilotInput == 3 || pilotInput == 4) {
-            if (!landingGearStatus[1]) {
-                landingGearStatus[1] = true;
-                airplane.getEngine().shiftBlueMarker();
-            } else {
-                System.out.println("Landing gear field 2 is already occupied.");
-            }
-        } else if (pilotInput == 5 || pilotInput == 6) {
-            if (!landingGearStatus[2]) {
-                landingGearStatus[2] = true;
-                airplane.getEngine().shiftBlueMarker();
-            } else {
-                System.out.println("Landing gear field 3 is already occupied.");
-            }
+    public void deployLandingGear(int pilotInput, Airplane airplane, int fieldChoice) {
+
+        Field selectedField = landingGearFields.get(fieldChoice - 1);
+
+        if (!selectedField.getValidDiceValues().contains(pilotInput)) {
+            System.out.println("Invalid dice value for " + selectedField.getName() + "!");
+            return;  
         }
+
+        if (fieldChoice > 1 && !landingGearFields.get(fieldChoice - 2).isFilled()) {
+            System.out.println("Landing gear field " + (fieldChoice - 1) + " should be deployed first.");
+            return;  
+        }
+
+        selectedField.setDiceValue(pilotInput);
+        airplane.getEngine().shiftBlueMarker(); 
+        System.out.println(selectedField.getName() + " is now deployed.");
     }
 
-    public boolean[] getLandingGearStatus(){
-        return landingGearStatus;
+    public ArrayList<Field> getLandingGearFields() {
+        return landingGearFields;
     }
 }

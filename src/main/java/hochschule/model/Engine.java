@@ -1,6 +1,7 @@
 package hochschule.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Engine {
     private int currentPosition;
@@ -9,8 +10,8 @@ public class Engine {
     private int blueMarker;
     private int orangeMarker;
 
-    private int pilotDice;
-    private int coPilotDice;
+    private Field pilotField;
+    private Field coPilotField;
 
     public Engine(){
         currentPosition = 0;
@@ -18,17 +19,21 @@ public class Engine {
         speed = 0;
         blueMarker = 4;
         orangeMarker = 8;
-        pilotDice = 0;  
-        coPilotDice = 0;
+        pilotField = new Field("Pilot Engine Field", Arrays.asList(1,2,3,4,5,6));
+        coPilotField = new Field("CoPilot Engine Field", Arrays.asList(1,2,3,4,5,6));
     }
 
 
     public void placePilotDice(int diceValue) {
-        this.pilotDice = diceValue;  
+        if (!pilotField.setDiceValue(diceValue)) {
+            throw new IllegalArgumentException("Invalid dice value for Pilot Engine Field");
+        }  
     }
 
     public void placeCoPilotDice(int diceValue) {
-        this.coPilotDice = diceValue; 
+        if (!coPilotField.setDiceValue(diceValue)) { //calls the function which returns true/false
+            throw new IllegalArgumentException("Invalid dice value for Co-Pilot Engine Field");
+        } 
     }
 
     public void shiftBlueMarker(){
@@ -39,8 +44,7 @@ public class Engine {
         orangeMarker++;
     }
     public void adjustSpeed(ArrayList<Integer> planeOnTrack){
-        speed = 0;
-        speed = pilotDice+coPilotDice;
+        speed = pilotField.getPlacedDice() + coPilotField.getPlacedDice();
         System.out.println("Speed adjusted to: " +  speed);
         updatePosition(planeOnTrack);
     }
@@ -103,21 +107,30 @@ public class Engine {
     public int getCurrentPosition(){
         return currentPosition;
     }
+
     public int getSpeed() {
         return speed;
     }
-    public int getPilotDice(){
-        return pilotDice;
+
+    public Field getPilotField() {
+        return pilotField;
     }
-    public int getCoPilotDice(){
-        return coPilotDice;
+
+    public Field getCoPilotField() {
+        return coPilotField;
     }
 
     public int getBlueMarker(){
         return blueMarker;
     }
+
     public int getOrangeMarker(){
         return orangeMarker;
+    }
+
+    public void resetFields() {
+        pilotField.resetField();  
+        coPilotField.resetField();   
     }
 
 }

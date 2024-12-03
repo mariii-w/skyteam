@@ -6,7 +6,7 @@ public class Airplane {
     private Altitude altitude;
     private Axis axis;
     private Engine engine;
-    private CoffeeManager coffee;
+    private Concentration coffee;
     private LandingGear landingGears;
     private Flap flaps;
     private Brake brakes;
@@ -19,7 +19,7 @@ public class Airplane {
         landingGears = new LandingGear();
         brakes = new Brake();
         flaps = new Flap();
-        coffee = new CoffeeManager();
+        coffee = new Concentration();
         planesOnTrack= new ArrayList<>();
 
         planesOnTrack.add(0);  //7 fields to airport, each index is position and contains the number of planes on it, this is the original game track
@@ -43,16 +43,16 @@ public class Airplane {
         brakes.deployBrakes(pilotInput);
     }
 
-    public void deployLandingGear(int pilotInput){
-        landingGears.deployLandingGear(pilotInput, this);
+    public void deployLandingGear(int pilotInput, int fieldChoice){
+        landingGears.deployLandingGear(pilotInput, this, fieldChoice);
     }
 
     public void deployFlaps(int coPilotInput, int placeHolder){
         flaps.deployFlaps(coPilotInput, this, placeHolder);
     }
 
-    public void fillCoffeeFields(){
-        coffee.fillCoffeeFields();
+    public void fillCoffeeFields(int diceValue){
+        coffee.fillCoffeeFields(diceValue);
     }
     public boolean checkAirplaneConditions(){ //checking for every Round, not end Round (we have a seperate function)
         if(axis.getCurrentTilt() == -1){ 
@@ -86,7 +86,7 @@ public class Airplane {
         return flaps; 
     }
 
-    public CoffeeManager getCoffee(){
+    public Concentration getConcentration(){
         return coffee;
     }
     public ArrayList<Integer> getPlanesOnTrack(){

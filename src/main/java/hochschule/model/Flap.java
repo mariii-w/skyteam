@@ -1,54 +1,42 @@
 package hochschule.model;
+import java.util.ArrayList;
+import java.util.Arrays;
 public class Flap{
-    private boolean[] flapsStatus;
+    private ArrayList<Field> flapsFields;
 
     public Flap(){
-        flapsStatus = new boolean[4];
+         flapsFields = new ArrayList<>();
+           flapsFields.add(new Field("Flap 1", Arrays.asList(1, 2)));
+           flapsFields.add(new Field("Flap 2", Arrays.asList(2, 3)));
+           flapsFields.add(new Field("Flap 3", Arrays.asList(4, 5)));
+           flapsFields.add(new Field("Flap 4", Arrays.asList(5, 6)));
+    
     }
 
-    public void deployFlaps(int coPilotInput, Airplane airplane, int placeHolder){
-        if((coPilotInput == 1 || coPilotInput == 2) && placeHolder == 0){
-            if (!flapsStatus[0]){
-                flapsStatus[0] = true;
-                airplane.getEngine().shiftOrangeMarker();
-                System.out.println("Flap 1 is now deployed.");
-            } else {
-                System.out.println("Flap 1 is already deployed");
+    public void deployFlaps(int coPilotInput, Airplane airplane, int fieldChoice){
+
+        
+            Field selectedFlap = flapsFields.get(fieldChoice - 1);
+            
+            if (!selectedFlap.getValidDiceValues().contains(coPilotInput)) {
+                System.out.println("Invalid dice value for " + selectedFlap.getName() + "!");
+                return;  // Exit if dice value invalid
             }
-        } else if ((coPilotInput == 2 || coPilotInput == 3) && placeHolder == 1) {
-            if (!flapsStatus[0]) {
-                System.out.println("Flap 1 should be deployed first");
-            } else if (!flapsStatus[1]) {
-                flapsStatus[1] = true;
-                airplane.getEngine().shiftOrangeMarker();
-                System.out.println("Flap 2 is now deployed.");
-            } else {
-                System.out.println("Flap 2 is already deployed");
+        
+            
+            if (fieldChoice > 1 && !flapsFields.get(fieldChoice - 2).isFilled()) {  //-2 because the input is not index based
+                System.out.println("Flap " + (fieldChoice - 1) + " should be deployed first.");
+                return;  
             }
-        } else if((coPilotInput == 4 || coPilotInput == 5) && placeHolder == 2) {
-            if (!flapsStatus[1]) {
-                System.out.println("Flap 2 should be deployed first");
-            } else if (!flapsStatus[2]) {
-                flapsStatus[2] = true;
-                airplane.getEngine().shiftOrangeMarker();
-                System.out.println("Flap 3 is now deployed.");
-            } else {
-                System.out.println("Flap 3 is already deployed");
-            }
-        } else if((coPilotInput == 5 || coPilotInput == 6) && placeHolder == 3) {
-            if (!flapsStatus[2]) {
-                System.out.println("Flap 3 should be deployed first");
-            } else if (!flapsStatus[3]) {
-                flapsStatus[3] = true;
-                airplane.getEngine().shiftOrangeMarker();
-                System.out.println("Flap 4 is now deployed.");
-            } else {
-                System.out.println("Flap 4 is already deployed");
-            }
-        }
+        
+           
+            selectedFlap.setDiceValue(coPilotInput);
+            airplane.getEngine().shiftOrangeMarker();
+            System.out.println("Flap " + fieldChoice + " is now deployed.");
     }
 
-    public boolean[] getFlapsStatus(){
-        return flapsStatus;
+    public ArrayList<Field> getFlapsFields(){
+        return flapsFields;
     }
+    
 }

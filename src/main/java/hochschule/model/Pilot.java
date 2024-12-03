@@ -9,34 +9,42 @@ public class Pilot extends Player{
         radio = new Radio(1);
     }
 
-    public void placeDice(int diceValue, String playerInput, int placeHolder) {
+    public void placeDice(int diceValue, String playerInput, int fieldChoice) {
         boolean validPlacement = false;
         //to track if they both put dice on their field so i can call the mutual function
 
         while (!validPlacement) {
             switch (playerInput.toLowerCase()) {
                 case "engine":
-                    if (airplane.getEngine().getPilotDice() != 0) {
+                    Field pilotEngineField = airplane.getEngine().getPilotField();
+
+                    if (pilotEngineField.isFilled()) {
                         System.out.println("Cannot place dice on the Engine. It's already occupied.");
                     } else {
-                        airplane.getEngine().placePilotDice(diceValue);
+                        airplane.getEngine().placePilotDice(diceValue);  
                         validPlacement = true;
                     }
-                    if(airplane.getEngine().getCoPilotDice()!=0){
-                        airplane.adjustSpeed();
+
+                    Field coPilotEngineField = airplane.getEngine().getCoPilotField();
+                    if (coPilotEngineField.isFilled()) {
+                        airplane.adjustSpeed();  
                     }
                     break;
     
                 case "axis":
-                    if (airplane.getAxis().getPilotDice() != 0) {
+                    Field pilotField = airplane.getAxis().getPilotAxisField();
+
+                    if (pilotField.isFilled()) {
                         System.out.println("Cannot place dice on the Axis. It's already occupied.");
                     } else {
                         airplane.getAxis().placePilotDice(diceValue);
                         validPlacement = true;
                     }
 
-                    if(airplane.getAxis().getCoPilotDice()!=0){
-                        airplane.adjustTilt();
+                    Field coPilotField = airplane.getAxis().getCoPilotAxisField();
+
+                    if (coPilotField.isFilled()) {
+                        airplane.adjustTilt();  
                     }
 
                     break;
@@ -47,20 +55,20 @@ public class Pilot extends Player{
                     break;
     
                 case "landing gears":
-                    boolean[] gearStatus = airplane.getLandingGears().getLandingGearStatus();
+                    ArrayList<Field> gearFields = airplane.getLandingGears().getLandingGearFields();
     
-                    if (gearStatus[0] && gearStatus[1] && gearStatus[2]) {
+                    if (gearFields.get(0).isFilled() && gearFields.get(1).isFilled() && gearFields.get(2).isFilled()) {
                         System.out.println("All landing gear fields are already occupied.");
                     } else {
-                        airplane.deployLandingGear(diceValue);
+                        airplane.deployLandingGear(diceValue, fieldChoice);
                         validPlacement = true;
                     }
                     break;
     
                 case "brake":
-                    boolean[] brakeStatus = airplane.getBrakes().getBrakeStatus();
+                    ArrayList<Field> brakeStatus = airplane.getBrakes().getBrakeFields();
     
-                    if (brakeStatus[0] && brakeStatus[1] && brakeStatus[2]) {
+                    if (brakeStatus.get(0).isFilled() && brakeStatus.get(1).isFilled() && brakeStatus.get(2).isFilled()) {
                         System.out.println("All brake fields are already occupied.");
                     } else {
                         airplane.deployBrakes(diceValue);
@@ -69,38 +77,11 @@ public class Pilot extends Player{
                     break;
     
                 case "coffee":
-                    if (airplane.getCoffee().getCoffeeFields()[0] && airplane.getCoffee().getCoffeeFields()[1] && airplane.getCoffee().getCoffeeFields()[2]) {
+                    if (airplane.getConcentration().getCoffeeFields().get(0).isFilled() && airplane.getConcentration().getCoffeeFields().get(1).isFilled() && airplane.getConcentration().getCoffeeFields().get(2).isFilled()) {
                         System.out.println("All coffee fields are already filled.");
                     } else {
                         coffeeTokens.setQuantity(coffeeTokens.getQuantity() + 1);
-                        airplane.fillCoffeeFields();
-                        
-                        System.out.println("Do you want to use any of your tokens? (yes/no)");
-    
-                        Scanner scanner = new Scanner(System.in);
-                        String input = scanner.nextLine().toLowerCase();
-    
-                        while (!input.equals("yes") && !input.equals("no")) {
-                            System.out.println("Invalid input. Please enter 'yes' or 'no'.");
-                            input = scanner.nextLine().toLowerCase(); // ask again
-                        }
-    
-                        if (input.equals("yes")) {
-                            if (coffeeTokens.getQuantity() > 0) {
-                                ArrayList<Dice> unassignedDice = getUnassignedDice();
-                                if (unassignedDice.size() > 0) {
-                                    System.out.println("Choose a dice from range 1-" + unassignedDice.size());
-                                    int diceIndex;
-                                    do {
-                                        diceIndex = scanner.nextInt() - 1; // adjust to 0-based index
-                                    } while (diceIndex < 0 || diceIndex >= unassignedDice.size());
-    
-                                    coffeeTokens.useCoffeeToken(unassignedDice.get(diceIndex));
-                                }
-                            }
-                        } else if (input.equals("no")) {
-                            System.out.println("You chose not to use a coffee token now.");
-                        }
+                        airplane.fillCoffeeFields(diceValue);
                         validPlacement = true;
                     }
                     break;
@@ -119,7 +100,7 @@ public class Pilot extends Player{
     
 
     public boolean hasDicesOnRequiredFields(){
-        return airplane.getEngine().getPilotDice() != 0 && airplane.getAxis().getPilotDice() != 0;
+        return airplane.getEngine().getPilotField().getPlacedDice() != null && airplane.getAxis().getPilotAxisField().getPlacedDice() != null;
     }
 
     public Radio getRadio(){
