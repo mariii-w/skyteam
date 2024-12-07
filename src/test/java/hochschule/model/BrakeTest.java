@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class BrakeTest {
 
     private Brake brake;
+
     @BeforeEach
     void setUp() {
         brake = new Brake();
@@ -16,20 +17,23 @@ class BrakeTest {
     @Test
     void testInitialValues() {
         assertEquals(0, brake.getRedMarker());
-        assertArrayEquals(new boolean[]{false, false, false}, brake.getBrakeStatus());
+        assertAll(
+                () -> assertFalse(brake.getBrakeFields().get(0).isFilled()),
+                () -> assertFalse(brake.getBrakeFields().get(1).isFilled()),
+                () -> assertFalse(brake.getBrakeFields().get(2).isFilled()));
     }
 
     @Test
     void testDeployBrakeField1() {
         brake.deployBrakes(2);
-        assertTrue(brake.getBrakeStatus()[0]);
+        assertTrue(brake.getBrakeFields().get(0).isFilled());
         assertEquals(2, brake.getRedMarker());
     }
 
     @Test
     void testDeployBrakeField2WithoutField1() {
         brake.deployBrakes(4);
-        assertFalse(brake.getBrakeStatus()[1]);
+        assertFalse(brake.getBrakeFields().get(1).isFilled());
         assertEquals(0, brake.getRedMarker());
     }
 
@@ -37,8 +41,8 @@ class BrakeTest {
     void testDeployBrakeField2WithField1() {
         brake.deployBrakes(2);
         brake.deployBrakes(4);
-        assertTrue(brake.getBrakeStatus()[0]);
-        assertTrue(brake.getBrakeStatus()[1]);
+        assertTrue(brake.getBrakeFields().get(0).isFilled());
+        assertTrue(brake.getBrakeFields().get(1).isFilled());
         assertEquals(4, brake.getRedMarker());
     }
 
@@ -46,7 +50,7 @@ class BrakeTest {
     void testDeployBrakeField3WithoutField2() {
         brake.deployBrakes(2);
         brake.deployBrakes(6);
-        assertFalse(brake.getBrakeStatus()[2]);
+        assertFalse(brake.getBrakeFields().get(2).isFilled());
         assertEquals(2, brake.getRedMarker());
     }
 
@@ -55,9 +59,9 @@ class BrakeTest {
         brake.deployBrakes(2);
         brake.deployBrakes(4);
         brake.deployBrakes(6);
-        assertTrue(brake.getBrakeStatus()[0]);
-        assertTrue(brake.getBrakeStatus()[1]);
-        assertTrue(brake.getBrakeStatus()[2]);
+        assertTrue(brake.getBrakeFields().get(0).isFilled());
+        assertTrue(brake.getBrakeFields().get(1).isFilled());
+        assertTrue(brake.getBrakeFields().get(2).isFilled());
         assertEquals(6, brake.getRedMarker());
     }
 
@@ -65,14 +69,18 @@ class BrakeTest {
     void testDeployBrakeField1Twice() {
         brake.deployBrakes(2);
         brake.deployBrakes(2);
-        assertTrue(brake.getBrakeStatus()[0]);
+        assertTrue(brake.getBrakeFields().get(0).isFilled());
         assertEquals(2, brake.getRedMarker());
     }
 
     @Test
     void testDeployBrakeInvalidInput() {
         brake.deployBrakes(5);
-        assertArrayEquals(new boolean[]{false, false, false}, brake.getBrakeStatus(), "No brake fields should be deployed for invalid input.");
+        assertAll(
+            () -> assertFalse(brake.getBrakeFields().get(0).isFilled()),
+            () -> assertFalse(brake.getBrakeFields().get(1).isFilled()),
+            () -> assertFalse(brake.getBrakeFields().get(2).isFilled())
+        );
         assertEquals(0, brake.getRedMarker());
     }
 
@@ -92,8 +100,7 @@ class BrakeTest {
                     assertEquals(6, brake.getRedMarker());
                 },
                 () -> assertThrows(IllegalArgumentException.class, () -> brake.setRedMarker(1)),
-                () -> assertThrows(IllegalArgumentException.class, () -> brake.setRedMarker(7))
-        );
+                () -> assertThrows(IllegalArgumentException.class, () -> brake.setRedMarker(7)));
 
     }
 }

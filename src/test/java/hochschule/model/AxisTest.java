@@ -12,12 +12,12 @@ class AxisTest {
     void testInitialValues() {
         axis = new Axis();
         assertEquals(3, axis.getCurrentTilt(), "This should always give 3 since axis will be leveled initially");
-        assertEquals(0, axis.getPilotDice());
-        assertEquals(0, axis.getCoPilotDice());
+        assertEquals(null, axis.getPilotAxisField().getPlacedDice());
+        assertEquals(null, axis.getCoPilotAxisField().getPlacedDice());
     }
 
     @Test
-    void testAdjustTiltCoPilotSide() {  // Plane Tilts 90 degrees to the right.
+    void testAdjustTiltCoPilotSide() { // Plane Tilts 90 degrees to the right.
         axis = new Axis();
         assertAll(
                 () -> {
@@ -48,13 +48,12 @@ class AxisTest {
                     axis.placePilotDice(2);
                     axis.placeCoPilotDice(4);
                     axis.adjustTilt();
-                    assertEquals(-1,axis.getCurrentTilt());
-                }
-        );
+                    assertEquals(-1, axis.getCurrentTilt());
+                });
     }
 
     @Test
-    void testAdjustTiltPilotSide() {  // Plane Tilts 90 degrees to the left.
+    void testAdjustTiltPilotSide() { // Plane Tilts 90 degrees to the left.
         axis = new Axis();
         assertAll(
                 () -> {
@@ -85,9 +84,8 @@ class AxisTest {
                     axis.placePilotDice(4);
                     axis.placeCoPilotDice(2);
                     axis.adjustTilt();
-                    assertEquals(-1,axis.getCurrentTilt());
-                }
-        );
+                    assertEquals(-1, axis.getCurrentTilt());
+                });
     }
 
     @Test
@@ -96,23 +94,22 @@ class AxisTest {
         assertAll(
                 () -> {
                     axis.placePilotDice(1);
-                    assertEquals(1, axis.getPilotDice());
+                    assertEquals(1, axis.getPilotAxisField().getPlacedDice());
                 },
                 () -> {
                     axis.placePilotDice(4);
-                    assertEquals(4, axis.getPilotDice());
+                    assertEquals(4, axis.getPilotAxisField().getPlacedDice());
                 },
                 () -> {
                     axis.placePilotDice(6);
-                    assertEquals(6, axis.getPilotDice());
+                    assertEquals(6, axis.getPilotAxisField().getPlacedDice());
                 },
                 () -> {
-                    assertThrows(IllegalArgumentException.class, () ->  axis.placePilotDice(0));
+                    assertThrows(IllegalArgumentException.class, () -> axis.placePilotDice(0));
                 },
                 () -> {
-                    assertThrows(IllegalArgumentException.class, () ->  axis.placePilotDice(7));
-                }
-        );
+                    assertThrows(IllegalArgumentException.class, () -> axis.placePilotDice(7));
+                });
     }
 
     @Test
@@ -121,49 +118,48 @@ class AxisTest {
         assertAll(
                 () -> {
                     axis.placeCoPilotDice(1);
-                    assertEquals(1, axis.getCoPilotDice());
+                    assertEquals(1, axis.getCoPilotAxisField().getPlacedDice());
                 },
                 () -> {
                     axis.placeCoPilotDice(4);
-                    assertEquals(4, axis.getCoPilotDice());
+                    assertEquals(4, axis.getCoPilotAxisField().getPlacedDice());
                 },
                 () -> {
                     axis.placeCoPilotDice(6);
-                    assertEquals(6, axis.getCoPilotDice());
+                    assertEquals(6, axis.getCoPilotAxisField().getPlacedDice());
                 },
                 () -> {
-                    assertThrows(IllegalArgumentException.class, () ->  axis.placeCoPilotDice(0));
+                    assertThrows(IllegalArgumentException.class, () -> axis.placeCoPilotDice(0));
                 },
                 () -> {
-                    assertThrows(IllegalArgumentException.class, () ->  axis.placeCoPilotDice(7));
-                }
-        );
+                    assertThrows(IllegalArgumentException.class, () -> axis.placeCoPilotDice(7));
+                });
     }
 
     @Test
     void testGetPilotDice() {
         axis = new Axis();
         axis.placePilotDice(1);
-        assertEquals(1, axis.getPilotDice());
+        assertEquals(1, axis.getPilotAxisField().getPlacedDice());
 
         axis.placePilotDice(6);
-        assertEquals(6, axis.getPilotDice());
+        assertEquals(6, axis.getPilotAxisField().getPlacedDice());
 
         axis.placePilotDice(3);
-        assertEquals(3, axis.getPilotDice());
+        assertEquals(3, axis.getPilotAxisField().getPlacedDice());
     }
 
     @Test
     void testGetCoPilotDice() {
         axis = new Axis();
         axis.placeCoPilotDice(1);
-        assertEquals(1, axis.getCoPilotDice());
+        assertEquals(1, axis.getCoPilotAxisField().getPlacedDice());
 
         axis.placeCoPilotDice(6);
-        assertEquals(6, axis.getCoPilotDice());
+        assertEquals(6, axis.getCoPilotAxisField().getPlacedDice());
 
         axis.placeCoPilotDice(3);
-        assertEquals(3, axis.getCoPilotDice());
+        assertEquals(3, axis.getCoPilotAxisField().getPlacedDice());
     }
 
 }

@@ -30,13 +30,13 @@ class EngineTest {
     @Test
     void testPlacePilotDice() {
         engine.placePilotDice(4);
-        assertEquals(4, engine.getPilotDice());
+        assertEquals(4, engine.getPilotField().getPlacedDice());
     }
 
     @Test
     void testPlaceCoPilotDice() {
         engine.placeCoPilotDice(3);
-        assertEquals(3, engine.getCoPilotDice());
+        assertEquals(3, engine.getCoPilotField().getPlacedDice());
     }
 
     @Test
