@@ -13,12 +13,12 @@ public class Dice {
        value = random.nextInt(6) + 1;
        return value;
     }
-    public void modifyValue(){
-        Scanner scanner = new Scanner(System.in);
-    
-        System.out.println("Do you want to increase or decrease the dice value? (Enter 'increase' or 'decrease')");
-    
-        String input = scanner.nextLine().toLowerCase();
+    public void modifyValue(String input){
+
+        if (this.value < 1 || this.value > 6) {
+            System.out.println("Dice has not been rolled yet or has an invalid value.");
+            return; 
+        }
 
         if (input.equals("increase")) {
             if (this.value < 6) {

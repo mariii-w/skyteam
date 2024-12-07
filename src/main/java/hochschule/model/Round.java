@@ -171,7 +171,7 @@ public class Round {
                     diceIndex = scanner.nextInt() - 1; // adjust to 0-based index
                 } while (diceIndex < 0 || diceIndex >= player.getUnassignedDice().size());
     
-                player.getCoffeeToken().useCoffeeToken(player.getUnassignedDice().get(diceIndex));
+                player.getCoffeeToken().useCoffeeToken(player.getUnassignedDice().get(diceIndex), airplane);
                 System.out.println("Coffee Token used.");
             } else {
                 System.out.println("You decided not to use the Coffee Token.");
