@@ -8,13 +8,15 @@ public class Round {
     private CoPilot coPilot;
     private int currentPlayerIndex;
     private Airplane airplane;
+    private Game game;
 
-    public Round(Pilot pilot, CoPilot coPilot, Airplane airplane){
+    public Round(Pilot pilot, CoPilot coPilot, Airplane airplane, Game game){
         turnsLeft = 4;
         this.pilot = pilot;
         this.coPilot = coPilot;
         currentPlayerIndex = 0;
         this.airplane = airplane;
+        this.game = game;
     }
 
     public void playRound(){
@@ -31,8 +33,9 @@ public class Round {
     public void playTurn(){
         Scanner scanner = new Scanner(System.in);
         //Pilots turn
-       if(currentPlayerIndex == 0){ 
+        if(currentPlayerIndex == 0){ 
         System.out.println("It's Pilot's turn.");
+        pilot.displayUnassignedDice();
         
         boolean tokenUsed = false;
 
@@ -64,7 +67,8 @@ public class Round {
                 airplane.getAltitude().getRerollToken().setQuantity(airplane.getAltitude().getRerollToken().getQuantity() - 1);
                 System.out.println("Reroll token count reduced. Remaining tokens: " + airplane.getAltitude().getRerollToken().getQuantity());
             }
-        }
+      
+        handleCoffeeToken(pilot, scanner);
 
         pilot.displayUnassignedDice();
 
@@ -87,11 +91,24 @@ public class Round {
            pilot.placeDice(selectedDiceValue, playerInput, placeHolder);
 
            pilot.getUnassignedDice().get(diceIndex).assign();
+
+           if(airplane.getAxis().getPilotAxisField().isFilled() && airplane.getAxis().getCoPilotAxisField().isFilled()){  //in case axis reaches x prematurely, end game
+                if(airplane.getAxis().getCurrentTilt() == 6 || airplane.getAxis().getCurrentTilt() == 1){
+                        checkRoundConditions();
+                        game.endGame();
+                        return;
+                }
+            }
        }
         //CoPilots turn
        else {
            System.out.println("It's CoPilot's turn.");
            System.out.println("These are your unassigned dice: ");
+           coPilot.displayUnassignedDice();
+
+
+           handleCoffeeToken(pilot, scanner);
+
            coPilot.displayUnassignedDice();
 
            int diceIndex=-1;
@@ -113,9 +130,18 @@ public class Round {
            coPilot.placeDice(selectedDiceValue, playerInput, placeHolder);
 
            coPilot.getUnassignedDice().get(diceIndex).assign();
-        }
 
-       }
+           if(airplane.getAxis().getPilotAxisField().isFilled() && airplane.getAxis().getCoPilotAxisField().isFilled()){  //in case axis reaches x prematurely, end game
+            if(airplane.getAxis().getCurrentTilt() == 6 || airplane.getAxis().getCurrentTilt() == 1){
+                    checkRoundConditions();
+                    game.endGame();
+                    return;
+                }
+            }
+
+            }
+        }
+    }
 
     public void switchPlayer(){
         currentPlayerIndex = (currentPlayerIndex == 0) ? 1 : 0;  //0 for pilot, 1 for copilot
@@ -130,5 +156,26 @@ public class Round {
             return false;
         else
             return true;
+    }
+
+
+    public void handleCoffeeToken(Player player, Scanner scanner) {
+        if (player.getCoffeeToken().getQuantity() >= 1) {
+            System.out.println("You have a Coffee Token. Do you want to use it? (yes/no)");
+            String useCoffeeToken = scanner.next().toLowerCase();
+            
+            if (useCoffeeToken.equals("yes")) {
+                System.out.println("Choose a dice from range 1-" + player.getUnassignedDice().size());
+                int diceIndex;
+                do {
+                    diceIndex = scanner.nextInt() - 1; // adjust to 0-based index
+                } while (diceIndex < 0 || diceIndex >= player.getUnassignedDice().size());
+    
+                player.getCoffeeToken().useCoffeeToken(player.getUnassignedDice().get(diceIndex));
+                System.out.println("Coffee Token used.");
+            } else {
+                System.out.println("You decided not to use the Coffee Token.");
+            }
+        }
     }
 }

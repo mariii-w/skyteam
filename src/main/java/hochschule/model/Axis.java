@@ -1,16 +1,22 @@
 package hochschule.model;
+
+import java.util.Arrays;
+
 public class Axis {
     private int currentTilt;
-    private int pilotDice;
-    private int coPilotDice;
+    private Field pilotField; 
+    private Field coPilotField;
 
     public Axis(){
         currentTilt = 3;
-        pilotDice = 0;           
-        coPilotDice = 0; 
+        this.pilotField = new Field("Pilot Axis Field", Arrays.asList(1, 2, 3, 4, 5, 6));
+        this.coPilotField = new Field("Co-Pilot Axis Field", Arrays.asList(1, 2, 3, 4, 5, 6));
     }
 
     public void adjustTilt(){
+
+        Integer pilotDice = pilotField.getPlacedDice();
+        Integer coPilotDice = coPilotField.getPlacedDice();
 
         if(pilotDice > coPilotDice){
             currentTilt --;
@@ -27,31 +33,32 @@ public class Axis {
     }
 
     public void placePilotDice(int diceValue) {
-        if (diceValue > 0 && diceValue < 7) {
-            this.pilotDice = diceValue;
-        } else {
-            throw new IllegalArgumentException("Not a valid dice input");
+        if (!pilotField.setDiceValue(diceValue)) {
+            throw new IllegalArgumentException("Not a valid dice input for Pilot Axis Field");
         }
     }
 
     public void placeCoPilotDice(int diceValue) {
-        if (diceValue > 0 && diceValue < 7) {
-            this.coPilotDice = diceValue;
-        } else {
-            throw new IllegalArgumentException("Not a valid dice input");
+        if (!coPilotField.setDiceValue(diceValue)) {
+            throw new IllegalArgumentException("Not a valid dice input for Co-Pilot Axis Field");
         }
     }
 
-    public int getPilotDice() {
-        return pilotDice;
+    public Field getPilotAxisField() {
+        return pilotField;
     }
 
-    public int getCoPilotDice() {
-        return coPilotDice;
+    public Field getCoPilotAxisField() {
+        return coPilotField;
     }
 
     public int getCurrentTilt(){
         return currentTilt;
+    }
+
+    public void resetFields() {
+        pilotField.resetField();  
+        coPilotField.resetField();   
     }
 
 }

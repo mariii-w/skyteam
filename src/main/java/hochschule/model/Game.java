@@ -45,7 +45,7 @@ public class Game{
     }
 
     public void startRound(){
-        currentRound = new Round(pilot, coPilot, airplane);
+        currentRound = new Round(pilot, coPilot, airplane, this);
         System.out.println("ROUND : " + currentRoundNumber);
 
         System.out.println("\nPilot's unassigned dice:");
@@ -73,6 +73,9 @@ public class Game{
         pilot.rerollDice();
         coPilot.rerollDice();
 
+        airplane.getEngine().resetFields();
+        airplane.getAxis().resetFields();
+        
         pilot.getRadio().resetFields();
         coPilot.getRadio().resetFields();
 
@@ -123,15 +126,15 @@ public class Game{
             return false;
         }
 
-        for(boolean gear: airplane.getLandingGears().getLandingGearStatus()){
-            if(!gear){
+        for(Field gear: airplane.getLandingGears().getLandingGearFields()){
+            if(!gear.isFilled()){
                 System.out.println("Pilot didn't deploy all landing gears.");
                 return false;
             }
         }
 
-        for(boolean flap: airplane.getFlaps().getFlapsStatus()){
-            if(!flap){
+        for(Field flap: airplane.getFlaps().getFlapsFields()){
+            if(!flap.isFilled()){
                 System.out.println("CoPilot didn't activate all flaps.");
                 return false;
             }

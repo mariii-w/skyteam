@@ -1,37 +1,45 @@
 package hochschule.model;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
 public class Brake {
     private int redMarker;
-    private boolean [] brakeStatus;
+    private ArrayList<Field> brakeFields;
 
     public Brake(){
         redMarker = 0;
-        brakeStatus = new boolean[3];
+        brakeFields = new ArrayList<>();
+
+        brakeFields.add(new Field("Brake Field 1", Arrays.asList(2)));
+        brakeFields.add(new Field("Brake Field 2", Arrays.asList(4)));
+        brakeFields.add(new Field("Brake Field 3", Arrays.asList(6)));
     }
 
     public void deployBrakes(int pilotInput){
         if (pilotInput == 2) {
-            if (!brakeStatus[0]) {
-                brakeStatus[0] = true;
+            if (!brakeFields.get(0).isFilled()) {
+                brakeFields.get(0).setDiceValue(pilotInput);
                 redMarker = pilotInput;
                 System.out.println("Brake field 1 is now deployed.");
             } else {
                 System.out.println("Brake field 1 is already occupied.");
             }
         } else if (pilotInput == 4) {
-            if (!brakeStatus[0]) {
+            if (!brakeFields.get(0).isFilled()) {
                 System.out.println("Brake field 1 must be deployed first before deploying brake field 2.");
-            } else if (!brakeStatus[1]) {
-                brakeStatus[1] = true;
+            } else if (!brakeFields.get(1).isFilled()) {
+                brakeFields.get(1).setDiceValue(pilotInput);
                 redMarker = pilotInput;
                 System.out.println("Brake field 2 is now deployed.");
             } else {
                 System.out.println("Brake field 2 is already occupied.");
             }
         } else if (pilotInput == 6) {
-            if (!brakeStatus[0] || !brakeStatus[1]) {
+            if (!brakeFields.get(0).isFilled() || !brakeFields.get(1).isFilled()) {
                 System.out.println("Both Brake field 1 and Brake field 2 must be deployed first before deploying brake field 3.");
-            } else if (!brakeStatus[2]) {
-                brakeStatus[2] = true;
+            } else if (!brakeFields.get(2).isFilled()) {
+                brakeFields.get(2).setDiceValue(pilotInput);
                 redMarker = pilotInput;
                 System.out.println("Brake field 3 is now deployed.");
             } else {
@@ -50,8 +58,8 @@ public class Brake {
         }
     }
 
-    public boolean[] getBrakeStatus(){
-        return brakeStatus;
+    public ArrayList<Field> getBrakeFields() {
+        return brakeFields;
     }
 
     public int getRedMarker(){

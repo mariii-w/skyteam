@@ -11,31 +11,38 @@ public class CoPilot extends Player{
         radio = new Radio(2);
     }
 
-    public void placeDice(int diceValue, String playerInput, int placeHolder) {
+    public void placeDice(int diceValue, String playerInput, int fieldChoice) {
         boolean validPlacement = false;
         while (!validPlacement) {
             switch (playerInput.toLowerCase()) {
                 case "engine":
-                    if (airplane.getEngine().getCoPilotDice() != 0) {
+                    Field coPilotEngineField = airplane.getEngine().getCoPilotField();
+                    if (coPilotEngineField.isFilled()) {
                         System.out.println("Cannot place dice on the Engine. It's already occupied.");
                     } else {
-                        airplane.getEngine().placeCoPilotDice(diceValue);
+                        airplane.getEngine().placeCoPilotDice(diceValue);  
                         validPlacement = true;
                     }
-                    if(airplane.getEngine().getPilotDice()!=0){
-                        airplane.adjustSpeed();
+                    Field pilotEngineField = airplane.getEngine().getPilotField();
+
+                    if (pilotEngineField.isFilled()) {
+                        airplane.adjustSpeed();  
                     }
                     break;
     
                 case "axis":
-                    if (airplane.getAxis().getCoPilotDice() != 0) {
+                    Field coPilotAxisField = airplane.getAxis().getCoPilotAxisField();
+
+                    if (coPilotAxisField.isFilled()) {
                         System.out.println("Cannot place dice on the Axis. It's already occupied.");
                     } else {
-                        airplane.getAxis().placeCoPilotDice(diceValue);
+                        airplane.getAxis().placeCoPilotDice(diceValue);  
                         validPlacement = true;
                     }
-                    if(airplane.getAxis().getPilotDice()!=0){
-                        airplane.adjustTilt();
+
+                    Field pilotAxisField = airplane.getAxis().getPilotAxisField();
+                    if (pilotAxisField.isFilled()) {
+                        airplane.adjustTilt();  
                     }
                     break;
     
@@ -45,48 +52,30 @@ public class CoPilot extends Player{
                     break;
     
                 case "flaps":
-                    boolean[] flapStatus = airplane.getFlaps().getFlapsStatus();
+                    boolean allFlapsOccupied = true;
     
-                    if (flapStatus[0] && flapStatus[1] && flapStatus[2] && flapStatus[3]) {
+                    for(Field flapField : airplane.getFlaps().getFlapsFields()){
+                        if(!flapField.isFilled()){
+                            allFlapsOccupied = false;
+                            break;
+                        }
+                    }
+
+                    if(allFlapsOccupied){
                         System.out.println("All flap fields are already occupied.");
                     } else {
-                        airplane.deployFlaps(diceValue, placeHolder);
+                        airplane.deployFlaps(diceValue, fieldChoice);
                         validPlacement = true;
                     }
                     break;
     
                 case "coffee":
-                    if (airplane.getCoffee().getCoffeeFields()[0] && airplane.getCoffee().getCoffeeFields()[1] && airplane.getCoffee().getCoffeeFields()[2]) {
+                    
+                    if (airplane.getConcentration().getCoffeeFields().get(0).isFilled() && airplane.getConcentration().getCoffeeFields().get(1).isFilled() && airplane.getConcentration().getCoffeeFields().get(2).isFilled()) {
                         System.out.println("All coffee fields are already filled.");
                     } else {
                         coffeeTokens.setQuantity(coffeeTokens.getQuantity() + 1);
-                        airplane.fillCoffeeFields();
-                        System.out.println("Do you want to use any of your tokens? (yes/no)");
-    
-                        Scanner scanner = new Scanner(System.in);
-                        String input = scanner.nextLine().toLowerCase();
-    
-                        while (!input.equals("yes") && !input.equals("no")) {
-                            System.out.println("Invalid input. Please enter 'yes' or 'no'.");
-                            input = scanner.nextLine().toLowerCase(); // ask again
-                        }
-    
-                        if (input.equals("yes")) {
-                            if (coffeeTokens.getQuantity() > 0) {
-                                ArrayList<Dice> unassignedDice = getUnassignedDice();
-                                if (unassignedDice.size() > 0) {
-                                    System.out.println("Choose a dice from range 1-" + unassignedDice.size());
-                                    int diceIndex;
-                                    do {
-                                        diceIndex = scanner.nextInt() - 1; // adjust to 0-based index
-                                    } while (diceIndex < 0 || diceIndex >= unassignedDice.size());
-    
-                                    coffeeTokens.useCoffeeToken(unassignedDice.get(diceIndex));
-                                }
-                            }
-                        } else if (input.equals("no")) {
-                            System.out.println("You chose not to use a coffee token now.");
-                        }
+                        airplane.fillCoffeeFields(diceValue);
                         validPlacement = true;
                     }
                     break;
@@ -117,7 +106,7 @@ public class CoPilot extends Player{
     }
 
     public boolean hasDicesOnRequiredFields(){
-        return airplane.getEngine().getCoPilotDice() != 0 && airplane.getAxis().getCoPilotDice() != 0;
+        return airplane.getEngine().getCoPilotField().getPlacedDice() != null && airplane.getAxis().getCoPilotAxisField().getPlacedDice() != null;
     } 
 
     public Radio getRadio(){
