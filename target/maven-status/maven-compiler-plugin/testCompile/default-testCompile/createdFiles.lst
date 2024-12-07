@@ -1,5 +1,6 @@
-hochschule/model/FlapTest.class
-hochschule/model/BrakeTest.class
-hochschule/model/AltitudeTest.class
-hochschule/model/EngineTest.class
-hochschule/model/AxisTest.class
+hochschule\model\EngineTest.class
+hochschule\model\AxisTest.class
+hochschule\model\AltitudeTest.class
+hochschule\model\LandingGearTest.class
+hochschule\model\BrakeTest.class
+hochschule\model\FlapTest.class

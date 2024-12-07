@@ -9,6 +9,7 @@ class AltitudeTest {
 
     private Altitude altitude;
     private Token rerollToken;
+    
     @BeforeEach
     void setUp() {
         altitude = new Altitude();

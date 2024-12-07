@@ -8,9 +8,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class AxisTest {
     private Axis axis;
 
+    @BeforeEach
+    void setUp(){
+        axis = new Axis();
+    }
     @Test
     void testInitialValues() {
-        axis = new Axis();
         assertEquals(3, axis.getCurrentTilt(), "This should always give 3 since axis will be leveled initially");
         assertEquals(null, axis.getPilotAxisField().getPlacedDice());
         assertEquals(null, axis.getCoPilotAxisField().getPlacedDice());
@@ -18,7 +21,6 @@ class AxisTest {
 
     @Test
     void testAdjustTiltCoPilotSide() { // Plane Tilts 90 degrees to the right.
-        axis = new Axis();
         assertAll(
                 () -> {
                     axis.placePilotDice(2);
@@ -54,7 +56,6 @@ class AxisTest {
 
     @Test
     void testAdjustTiltPilotSide() { // Plane Tilts 90 degrees to the left.
-        axis = new Axis();
         assertAll(
                 () -> {
                     axis.placePilotDice(5);
@@ -90,7 +91,6 @@ class AxisTest {
 
     @Test
     void testPlacePilotDice() {
-        axis = new Axis();
         assertAll(
                 () -> {
                     axis.placePilotDice(1);
@@ -114,7 +114,6 @@ class AxisTest {
 
     @Test
     void testPlaceCoPilotDice() {
-        axis = new Axis();
         assertAll(
                 () -> {
                     axis.placeCoPilotDice(1);
@@ -138,7 +137,6 @@ class AxisTest {
 
     @Test
     void testGetPilotDice() {
-        axis = new Axis();
         axis.placePilotDice(1);
         assertEquals(1, axis.getPilotAxisField().getPlacedDice());
 
@@ -151,7 +149,6 @@ class AxisTest {
 
     @Test
     void testGetCoPilotDice() {
-        axis = new Axis();
         axis.placeCoPilotDice(1);
         assertEquals(1, axis.getCoPilotAxisField().getPlacedDice());
 
@@ -161,5 +158,14 @@ class AxisTest {
         axis.placeCoPilotDice(3);
         assertEquals(3, axis.getCoPilotAxisField().getPlacedDice());
     }
+
+    @Test
+    void testAdjustTiltWithEqualDice() {
+        axis.placePilotDice(3);
+        axis.placeCoPilotDice(3);
+        axis.adjustTilt();
+        assertEquals(3, axis.getCurrentTilt(), "The tilt should be 3 (balanced) when both dice have equal values.");
+    }
+
 
 }

@@ -42,14 +42,18 @@ class EngineTest {
     @Test
     void testShiftBlueMarker() {
         engine.shiftBlueMarker();
-        assertEquals(5, engine.getBlueMarker(), "Blue marker should be incremented to 6.");
+        assertEquals(5, engine.getBlueMarker(), "Blue marker should be incremented to 5.");
+        assertEquals(0, engine.getCurrentPosition(), "Position should remain the same after shifting the blue marker.");
     }
 
     @Test
     void testShiftOrangeMarker() {
         engine.shiftOrangeMarker();
-        assertEquals(9, engine.getOrangeMarker(), "Orange marker should be incremented to 10.");
+        assertEquals(9, engine.getOrangeMarker(), "Orange marker should be incremented to 9.");
+        assertEquals(0, engine.getCurrentPosition(),
+                "Position should remain the same after shifting the orange marker.");
     }
+    
 
     @Test
     void testAdjustSpeedAndUpdatePositionMoveOneStep() {
@@ -130,4 +134,31 @@ class EngineTest {
         engine.adjustSpeed(planesOnTrack);
         assertTrue(engine.checkWinLossConditionForEngine(planesOnTrack));
     }
+
+    @Test
+    void testResetFields() {
+        engine.placePilotDice(5);
+        engine.placeCoPilotDice(4);
+        assertEquals(5, engine.getPilotField().getPlacedDice());
+        assertEquals(4, engine.getCoPilotField().getPlacedDice());
+        engine.resetFields();
+        assertNull(engine.getPilotField().getPlacedDice());
+        assertNull(engine.getCoPilotField().getPlacedDice());
+    }
+
+   @Test
+    void testAllTracksBlocked() {
+        for (int i = 0; i < planesOnTrack.size(); i++) {
+            planesOnTrack.set(i, 1); // Mark all tracks as blocked
+        }
+        engine.placePilotDice(2);
+        engine.placeCoPilotDice(3);
+        
+        engine.adjustSpeed(planesOnTrack);
+
+        assertFalse(engine.updatePosition(planesOnTrack), "Plane should not move because all tracks are blocked.");
+    }
+
+
+
 }

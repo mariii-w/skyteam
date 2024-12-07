@@ -34,7 +34,7 @@ class FlapTest {
     @Test
     void testDeployFlap1AlreadyDeployed() {
         flap.deployFlaps(1, airplane, 1);
-        flap.deployFlaps(1, airplane, 2); // Deploy again
+        flap.deployFlaps(1, airplane, 1); // Deploy again
         assertTrue(flap.getFlapsFields().get(0).isFilled());
     }
 
@@ -83,5 +83,27 @@ class FlapTest {
         flap.deployFlaps(5, airplane, 4);
         assertTrue(flap.getFlapsFields().get(3).isFilled());
     }
+
+    @Test
+    void testDeployFlapShiftsOrangeMarker(){
+        flap.deployFlaps(1, airplane, 1);
+
+        assertEquals(9, airplane.getEngine().getOrangeMarker());
+    }
+
+    @Test
+    void testDeployInvalidFlapValue() {
+        
+        flap.deployFlaps(5, airplane, 1);  // Invalid flap number
+        flap.deployFlaps(1, airplane, 4);  // Invalid flap number
+
+        assertAll(
+            () -> assertFalse(flap.getFlapsFields().get(0).isFilled()),
+            () -> assertFalse(flap.getFlapsFields().get(1).isFilled()),
+            () -> assertFalse(flap.getFlapsFields().get(2).isFilled()),
+            () -> assertFalse(flap.getFlapsFields().get(3).isFilled())
+        );
+    }
+
 
 }
