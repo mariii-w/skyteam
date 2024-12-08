@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Radio {
-    private ArrayList<Field> fields;
+    private ArrayList<Field> radioFields;
     
     public Radio(int numFields){
-        fields = new ArrayList<>();
+        radioFields = new ArrayList<>();
 
         for (int i = 0; i < numFields; i++) {
-            fields.add(new Field("Radio Field " + (i+1), Arrays.asList(1,2,3,4,5,6)));
+            radioFields.add(new Field("Radio Field " + (i+1), Arrays.asList(1,2,3,4,5,6)));
         }
     }
 
@@ -23,7 +23,7 @@ public class Radio {
             targetPosition = 6;
         }
 
-        Field selectedField = fields.get(chosenField - 1);
+        Field selectedField = radioFields.get(chosenField - 1);
 
         if (selectedField.isFilled()) {
             System.out.println("Field " + chosenField + " is already filled.");
@@ -49,7 +49,7 @@ public class Radio {
 
 
     public void resetFields() {
-        for (Field field : fields) {
+        for (Field field : radioFields) {
             field.resetField();  // This will reset both 'isFilled' and 'placedDice'
         }
     }

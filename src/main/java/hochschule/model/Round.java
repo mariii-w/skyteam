@@ -136,8 +136,8 @@ public class Round {
                     checkRoundConditions();
                     game.endGame();
                     return;
+                    }
                 }
-            }
 
             }
         }

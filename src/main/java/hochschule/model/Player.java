@@ -44,6 +44,12 @@ public abstract class Player {
         System.out.println();
     }
 
+    public void resetDiceAssignments() {
+        for (Dice dice : dices) {
+            dice.unassign();  
+        }
+        System.out.println("All dice have been reset to unassigned.");
+    }
     
 
     public void useRerollToken() {
@@ -82,12 +88,6 @@ public abstract class Player {
         } 
     }
 
-    public void resetDiceAssignments() {
-        for (Dice dice : dices) {
-            dice.unassign();  
-        }
-        System.out.println("All dice have been reset to unassigned.");
-    }
     
     public boolean hasRerollToken() {
         return airplane.getAltitude().getRerollToken().getQuantity() > 0;

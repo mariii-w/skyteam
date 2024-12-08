@@ -8,11 +8,13 @@ public class Dice {
     private boolean assigned;
 
 
+    
     public int rollDice() {
        Random random = new Random();
        value = random.nextInt(6) + 1;
        return value;
     }
+
     public void modifyValue(String input){
 
         if (this.value < 1 || this.value > 6) {
