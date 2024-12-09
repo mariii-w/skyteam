@@ -1,5 +1,4 @@
 package hochschule.model;
-import java.util.Scanner;
 
 import java.util.Random;
 

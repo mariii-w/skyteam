@@ -1,6 +1,8 @@
 package hochschule.model;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+
 public class Flap{
     private ArrayList<Field> flapsFields;
 

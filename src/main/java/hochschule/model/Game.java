@@ -1,7 +1,5 @@
 package hochschule.model;
 
-import java.util.Scanner;
-
 public class Game {
     private boolean gameOver;
     private Pilot pilot;

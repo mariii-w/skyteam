@@ -1,7 +1,5 @@
 package hochschule.model;
 
-import java.util.Scanner;
-
 public class Round {
     private int turnsLeft;
     private Pilot pilot;

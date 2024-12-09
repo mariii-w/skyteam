@@ -1,7 +1,6 @@
 package hochschule.model;
 
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Token {
     private String type;
@@ -14,32 +13,30 @@ public class Token {
 
     public void useCoffeeToken(Dice dice, Airplane airplane) {
         if (quantity > 0) {
-            Scanner scanner = new Scanner(System.in);
             System.out.println("Which Coffee Token would you like to use? (Enter 0, 1, or 2):");
-            int coffeeTokenIndex = scanner.nextInt(); 
-            
+            int coffeeTokenIndex = 2;
+
             if (coffeeTokenIndex < 0 || coffeeTokenIndex > 2) {
                 System.out.println("Invalid Coffee Token index. Please enter 0, 1, or 2.");
-                return; 
+                return;
             }
 
             if (!airplane.getConcentration().getCoffeeFields().get(coffeeTokenIndex).isFilled()) {
                 System.out.println("The selected Coffee Token is not filled yet. Please choose a filled Coffee Token.");
-                return; 
+                return;
             }
 
             System.out.println("Do you want to increase or decrease the dice value? (Enter 'increase' or 'decrease')");
-            String input = scanner.nextLine();
+            String input = "increase";
             dice.modifyValue(input);
             quantity--;
             airplane.getConcentration().resetCoffeeField(coffeeTokenIndex);
             System.out.println("You used one of the Coffee Tokens.");
-            
+
         } else {
             System.out.println("No coffee tokens left to use.");
         }
     }
-    
 
     public void useRerollToken(ArrayList<Dice> selectedDice) {
         if (quantity > 0) {

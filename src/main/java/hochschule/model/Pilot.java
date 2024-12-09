@@ -1,7 +1,6 @@
 package hochschule.model;
 
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Pilot extends Player {
     private Radio radio;

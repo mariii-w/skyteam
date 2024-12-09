@@ -1,8 +1,5 @@
 package hochschule.model;
 
-import java.util.ArrayList;
-import java.util.Scanner;
-
 public class CoPilot extends Player {
     private Radio radio;
 
