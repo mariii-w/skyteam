@@ -20,7 +20,7 @@ public class Flap{
             
             if (!selectedFlap.getValidDiceValues().contains(coPilotInput)) {
                 System.out.println("Invalid dice value for " + selectedFlap.getName() + "!");
-                return;  // Exit if dice value invalid
+                return;  
             }
         
             

@@ -102,7 +102,6 @@ public class Engine {
         return true;
     }
 
-    //getters
 
     public int getCurrentPosition(){
         return currentPosition;

@@ -54,21 +54,13 @@ public abstract class Player {
 
     public void useRerollToken() {
         if (hasRerollToken()) {
-            Scanner scanner = new Scanner(System.in);
-
             displayUnassignedDice();
 
             ArrayList<Dice> selectedDice = new ArrayList<>();
             String input;
+
+            input ="1"; //hardcoded for testing
             
-            while (true) {
-                System.out.println("Enter the dice (by range) you want to reroll (or type 'done' to finish):");
-                input = scanner.nextLine().toLowerCase();
-
-                if (input.equals("done")) {
-                    break; // exit loop
-                }
-
             try {
                 int diceIndex = Integer.parseInt(input) - 1; 
 
@@ -83,9 +75,12 @@ public abstract class Player {
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid index or 'done'.");
             }
-        }
-            airplane.getAltitude().getRerollToken().useRerollToken(selectedDice);
-        } 
+            input = "done";  // we simulate that the user is done selecting dice.
+
+            if (input.equals("done")) {
+                airplane.getAltitude().getRerollToken().useRerollToken(selectedDice);
+                }
+            } 
     }
 
     

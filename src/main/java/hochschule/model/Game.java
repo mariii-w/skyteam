@@ -17,20 +17,14 @@ public class Game {
     }
 
     public void startGame() {
-        Scanner scanner = new Scanner(System.in);
 
         System.out.println("Welcome To The Game");
 
-        System.out.println("Enter your name Player 1: ");
-        String name1 = scanner.nextLine();
-
-        System.out.println("Enter your name Player 2: ");
-        String name2 = scanner.nextLine();
+        String name1 = "Player 1";  //hardcoded names for testing
+        String name2 = "Player 2";
 
         System.out.println("Enter role for " + name1 + " : (1 for Pilot, 2 for CoPilot)");
-        int roleChoice1 = scanner.nextInt();
-
-        scanner.nextLine(); // goes to next line
+        int roleChoice1 = 1; //again replaced with hardcoded value for testing
 
         if (roleChoice1 == 1) {
             pilot = new Pilot(name1, airplane);

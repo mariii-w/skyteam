@@ -31,7 +31,6 @@ public class Round {
     }
 
     public void playTurn(){
-        Scanner scanner = new Scanner(System.in);
         //Pilots turn
         if(currentPlayerIndex == 0){ 
         System.out.println("It's Pilot's turn.");
@@ -39,9 +38,9 @@ public class Round {
         
         boolean tokenUsed = false;
 
+        String pilotReroll = "yes"; //harcoded value
         if (pilot.hasRerollToken()) {
             System.out.println("You have a reroll token. Do you want to use it? (yes/no)");
-            String pilotReroll = scanner.next().toLowerCase();
 
             if (pilotReroll.equals("yes")) {
                 pilot.useRerollToken();
@@ -51,8 +50,9 @@ public class Round {
                 System.out.println("Pilot decided not to use the reroll token.");
             }
 
+            String coPilotReroll = "yes"; //hardcoded value
             System.out.println("CoPilot, do you want to reroll too? (yes/no)");
-            String coPilotReroll = scanner.next().toLowerCase();
+            
 
             if (coPilotReroll.equals("yes") ) {
                 coPilot.useRerollToken();
@@ -68,15 +68,14 @@ public class Round {
                 System.out.println("Reroll token count reduced. Remaining tokens: " + airplane.getAltitude().getRerollToken().getQuantity());
             }
       
-        handleCoffeeToken(pilot, scanner);
+        handleCoffeeToken(pilot);
 
         pilot.displayUnassignedDice();
 
-        int diceIndex = -1;
-           do {
-               System.out.println("Choose a dice from range 1-" + pilot.getUnassignedDice().size());
-               diceIndex = scanner.nextInt()-1; //subtracts it by one for index
-           } while (diceIndex < 0 || diceIndex >= pilot.getUnassignedDice().size() ); 
+        int diceIndex = 2; //for testing, will be replaced later in libgdx with actual index based on user input
+        String playerInput = "engine";  // hardcoded selection for the test
+        int fieldChoice = 1; // harcoded value for fieldchoice (which field is chosen for flaps or landinggear)
+
 
            int selectedDiceValue = pilot.getUnassignedDice().get(diceIndex).getDiceValue();
            System.out.println("You selected dice value: " + selectedDiceValue);
@@ -84,11 +83,7 @@ public class Round {
            System.out.println("Where do you want to place your dice?");
            System.out.println("Available options: engine, axis, radio, landing gears, brake, coffee");
 
-           String playerInput = scanner.next().toLowerCase();
-           System.out.println("Select Placeholder");
-           int placeHolder = scanner.nextInt();
-
-           pilot.placeDice(selectedDiceValue, playerInput, placeHolder);
+           pilot.placeDice(selectedDiceValue, playerInput, fieldChoice);
 
            pilot.getUnassignedDice().get(diceIndex).assign();
 
@@ -107,15 +102,14 @@ public class Round {
            coPilot.displayUnassignedDice();
 
 
-           handleCoffeeToken(pilot, scanner);
+           handleCoffeeToken(pilot);
 
            coPilot.displayUnassignedDice();
 
-           int diceIndex=-1;
-           do {
-               System.out.println("Choose a dice from range 1-" + coPilot.getUnassignedDice().size());
-               diceIndex = scanner.nextInt() - 1; //once again so its zero based
-           } while (diceIndex < 0 || diceIndex >= coPilot.getUnassignedDice().size() );
+            int diceIndex = 3; //for testing, will be replaced later in libgdx with actual index based on user input
+            String playerInput = "axis";  // hardcoded selection for the test
+            int fieldChoice = 0; // harcoded value for placeholder (which field is chosen for flaps or landinggear)
+           
 
            int selectedDiceValue = coPilot.getUnassignedDice().get(diceIndex).getDiceValue();
            System.out.println("You selected dice value: " + selectedDiceValue);
@@ -123,11 +117,7 @@ public class Round {
            System.out.println("Where do you want to place your dice?");
            System.out.println("Available options: engine, axis, radio, flaps, coffee");
 
-           String playerInput = scanner.next().toLowerCase();
-           System.out.println("Select Placeholder");
-           int placeHolder = scanner.nextInt();
-
-           coPilot.placeDice(selectedDiceValue, playerInput, placeHolder);
+           coPilot.placeDice(selectedDiceValue, playerInput, fieldChoice);
 
            coPilot.getUnassignedDice().get(diceIndex).assign();
 
@@ -159,20 +149,22 @@ public class Round {
     }
 
 
-    public void handleCoffeeToken(Player player, Scanner scanner) {
+    public void handleCoffeeToken(Player player) {
         if (player.getCoffeeToken().getQuantity() >= 1) {
             System.out.println("You have a Coffee Token. Do you want to use it? (yes/no)");
-            String useCoffeeToken = scanner.next().toLowerCase();
             
+             String useCoffeeToken = "yes";
+
             if (useCoffeeToken.equals("yes")) {
                 System.out.println("Choose a dice from range 1-" + player.getUnassignedDice().size());
-                int diceIndex;
-                do {
-                    diceIndex = scanner.nextInt() - 1; // adjust to 0-based index
-                } while (diceIndex < 0 || diceIndex >= player.getUnassignedDice().size());
-    
-                player.getCoffeeToken().useCoffeeToken(player.getUnassignedDice().get(diceIndex), airplane);
-                System.out.println("Coffee Token used.");
+                int diceIndex = 0;
+                
+                if (diceIndex >= 0 && diceIndex < player.getUnassignedDice().size()) {
+                    player.getCoffeeToken().useCoffeeToken(player.getUnassignedDice().get(diceIndex), airplane);
+                    System.out.println("Coffee Token used.");
+                } else {
+                    System.out.println("Invalid dice index. Please choose a valid dice.");
+                }
             } else {
                 System.out.println("You decided not to use the Coffee Token.");
             }
