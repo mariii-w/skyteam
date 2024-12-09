@@ -1,6 +1,8 @@
 package hochschule.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -53,7 +55,6 @@ class EngineTest {
         assertEquals(0, engine.getCurrentPosition(),
                 "Position should remain the same after shifting the orange marker.");
     }
-    
 
     @Test
     void testAdjustSpeedAndUpdatePositionMoveOneStep() {
@@ -146,19 +147,44 @@ class EngineTest {
         assertNull(engine.getCoPilotField().getPlacedDice());
     }
 
-   @Test
+    @Test
     void testAllTracksBlocked() {
         for (int i = 0; i < planesOnTrack.size(); i++) {
             planesOnTrack.set(i, 1); // Mark all tracks as blocked
         }
         engine.placePilotDice(2);
         engine.placeCoPilotDice(3);
-        
+
         engine.adjustSpeed(planesOnTrack);
 
         assertFalse(engine.updatePosition(planesOnTrack), "Plane should not move because all tracks are blocked.");
     }
 
+    @Test
+    void testUpdatePositionMoveTwoSteps_Crash() {
+        engine.placePilotDice(6);
+        engine.placeCoPilotDice(6);
+        engine.adjustSpeed(planesOnTrack);
 
+        ArrayList<Integer> planesOnTrack = new ArrayList<>(Arrays.asList(0, 1, 1, 0));
+        boolean result = engine.updatePosition(planesOnTrack);
+
+        assertFalse(result, "Plane should crash due to occupied positions.");
+        assertEquals(0, engine.getCurrentPosition(), "Position should remain 0 after crash.");
+    }
+
+    @Test
+    void testPlacePilotDice_InvalidValue() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            engine.placePilotDice(7);
+        }, "Invalid dice value for Pilot Engine Field");
+    }
+
+    @Test
+    void testPlaceCoPilotDice_InvalidValue() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            engine.placeCoPilotDice(8);
+        }, "Invalid dice value for Co-Pilot Engine Field");
+    }
 
 }
