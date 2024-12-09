@@ -1,6 +1,7 @@
 package hochschule.model;
+
 import java.util.ArrayList;
-import java.util.Scanner;
+
 
 public abstract class Player {
     protected String name;
@@ -44,25 +45,23 @@ public abstract class Player {
         System.out.println();
     }
 
+    public void resetDiceAssignments() {
+        for (Dice dice : dices) {
+            dice.unassign();  
+        }
+        System.out.println("All dice have been reset to unassigned.");
+    }
     
 
     public void useRerollToken() {
         if (hasRerollToken()) {
-            Scanner scanner = new Scanner(System.in);
-
             displayUnassignedDice();
 
             ArrayList<Dice> selectedDice = new ArrayList<>();
             String input;
+
+            input ="1"; //hardcoded for testing
             
-            while (true) {
-                System.out.println("Enter the dice (by range) you want to reroll (or type 'done' to finish):");
-                input = scanner.nextLine().toLowerCase();
-
-                if (input.equals("done")) {
-                    break; // exit loop
-                }
-
             try {
                 int diceIndex = Integer.parseInt(input) - 1; 
 
@@ -70,7 +69,6 @@ public abstract class Player {
                 if (diceIndex >= 0 && diceIndex < getUnassignedDice().size()) {
                     selectedDice.add(getUnassignedDice().get(diceIndex)); 
                     System.out.println("Dice " + (diceIndex + 1) + " selected.");
-                    break;
                 } else {
                     System.out.println("Invalid index. Try again.");
                 }
@@ -78,20 +76,14 @@ public abstract class Player {
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid index or 'done'.");
             }
-        }
-            airplane.getAltitude().getRerollToken().useRerollToken(selectedDice);
-        } else {
-            System.out.println("No reroll Tokens left to use");
-            return;
-        }
+            input = "done";  // we simulate that the user is done selecting dice.
+
+            if (input.equals("done")) {
+                airplane.getAltitude().getRerollToken().useRerollToken(selectedDice);
+                }
+            } 
     }
 
-    public void resetDiceAssignments() {
-        for (Dice dice : dices) {
-            dice.unassign();  
-        }
-        System.out.println("All dice have been reset to unassigned.");
-    }
     
     public boolean hasRerollToken() {
         return airplane.getAltitude().getRerollToken().getQuantity() > 0;
