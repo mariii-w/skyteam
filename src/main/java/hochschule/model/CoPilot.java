@@ -35,6 +35,8 @@ public class CoPilot extends Player{
 
                     if (coPilotAxisField.isFilled()) {
                         System.out.println("Cannot place dice on the Axis. It's already occupied.");
+                        return;
+
                     } else {
                         airplane.getAxis().placeCoPilotDice(diceValue);  
                         validPlacement = true;
@@ -47,7 +49,7 @@ public class CoPilot extends Player{
                     break;
     
                 case "radio":
-                    useRadio(airplane.getEngine().getCurrentPosition(), diceValue);
+                    getRadio().useRadio(airplane.getEngine().getCurrentPosition(),diceValue,fieldChoice,airplane.getPlanesOnTrack());
                     validPlacement = true;
                     break;
     
@@ -63,6 +65,7 @@ public class CoPilot extends Player{
 
                     if(allFlapsOccupied){
                         System.out.println("All flap fields are already occupied.");
+                        return;
                     } else {
                         airplane.deployFlaps(diceValue, fieldChoice);
                         validPlacement = true;
@@ -73,6 +76,8 @@ public class CoPilot extends Player{
                     
                     if (airplane.getConcentration().getCoffeeFields().get(0).isFilled() && airplane.getConcentration().getCoffeeFields().get(1).isFilled() && airplane.getConcentration().getCoffeeFields().get(2).isFilled()) {
                         System.out.println("All coffee fields are already filled.");
+                        return;
+
                     } else {
                         coffeeTokens.setQuantity(coffeeTokens.getQuantity() + 1);
                         airplane.fillCoffeeFields(diceValue);
@@ -90,7 +95,8 @@ public class CoPilot extends Player{
             }
         }
     }
-    
+    //I feel this function is useless cause you guys have edited FieldChoice into the PlaceDice method
+    /*
     public void useRadio(int currentPosition, int diceValue){
         Scanner scanner = new Scanner(System.in);
 
@@ -104,6 +110,8 @@ public class CoPilot extends Player{
 
         radio.useRadio(currentPosition, diceValue, chosenField, airplane.getPlanesOnTrack()); //assuming the first dice is put on radio field.., will change this later
     }
+
+     */
 
     public boolean hasDicesOnRequiredFields(){
         return airplane.getEngine().getCoPilotField().getPlacedDice() != null && airplane.getAxis().getCoPilotAxisField().getPlacedDice() != null;

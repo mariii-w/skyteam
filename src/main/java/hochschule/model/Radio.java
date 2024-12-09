@@ -53,5 +53,8 @@ public class Radio {
             field.resetField();  // This will reset both 'isFilled' and 'placedDice'
         }
     }
-   
+
+    public ArrayList<Field> getRadioFields() {
+        return fields;
+    }
 }

@@ -22,6 +22,11 @@ public class Flap{
                 System.out.println("Invalid dice value for " + selectedFlap.getName() + "!");
                 return;  // Exit if dice value invalid
             }
+
+            if(selectedFlap.isFilled()){
+                System.out.println("Flap " + fieldChoice +" is Filled!");
+                return;
+            }
         
             
             if (fieldChoice > 1 && !flapsFields.get(fieldChoice - 2).isFilled()) {  //-2 because the input is not index based

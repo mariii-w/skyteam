@@ -47,10 +47,15 @@ public class Token {
                 for (Dice dice : selectedDice) {
                     dice.rollDice();
                 }
+                quantity--;
 
             } else {
                 System.out.println("No dice selected to reroll.");
+                return;
             }
+        } else {
+            System.out.println("No reroll Token left to use");
+            return;
         }
     }
 

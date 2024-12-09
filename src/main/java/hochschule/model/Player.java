@@ -70,6 +70,7 @@ public abstract class Player {
                 if (diceIndex >= 0 && diceIndex < getUnassignedDice().size()) {
                     selectedDice.add(getUnassignedDice().get(diceIndex)); 
                     System.out.println("Dice " + (diceIndex + 1) + " selected.");
+                    break;
                 } else {
                     System.out.println("Invalid index. Try again.");
                 }
@@ -79,7 +80,10 @@ public abstract class Player {
             }
         }
             airplane.getAltitude().getRerollToken().useRerollToken(selectedDice);
-        } 
+        } else {
+            System.out.println("No reroll Tokens left to use");
+            return;
+        }
     }
 
     public void resetDiceAssignments() {
