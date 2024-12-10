@@ -21,6 +21,7 @@ public class Pilot extends Player {
 
                     if (pilotEngineField.isFilled()) {
                         System.out.println("Cannot place dice on the Engine. It's already occupied.");
+                        return;
                     } else {
                         airplane.getEngine().placePilotDice(diceValue);
                         validPlacement = true;
@@ -37,6 +38,7 @@ public class Pilot extends Player {
 
                     if (pilotField.isFilled()) {
                         System.out.println("Cannot place dice on the Axis. It's already occupied.");
+                        return;
                     } else {
                         airplane.getAxis().placePilotDice(diceValue);
                         validPlacement = true;

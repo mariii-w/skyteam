@@ -17,6 +17,7 @@ public class CoPilot extends Player {
                     Field coPilotEngineField = airplane.getEngine().getCoPilotField();
                     if (coPilotEngineField.isFilled()) {
                         System.out.println("Cannot place dice on the Engine. It's already occupied.");
+                        return;
                     } else {
                         airplane.getEngine().placeCoPilotDice(diceValue);
                         validPlacement = true;
@@ -33,6 +34,7 @@ public class CoPilot extends Player {
 
                     if (coPilotAxisField.isFilled()) {
                         System.out.println("Cannot place dice on the Axis. It's already occupied.");
+                        return;
                     } else {
                         airplane.getAxis().placeCoPilotDice(diceValue);
                         validPlacement = true;
