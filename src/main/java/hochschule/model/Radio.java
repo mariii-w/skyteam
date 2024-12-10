@@ -55,6 +55,6 @@ public class Radio {
     }
 
     public ArrayList<Field> getRadioFields() {
-        return fields;
+        return radioFields;
     }
 }

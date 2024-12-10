@@ -45,7 +45,7 @@ public class CoPilot extends Player {
                     break;
 
                 case "radio":
-                    int chosenField = 0; //or 1, hardcoded now just for testing, i will implement a function in libgdx to determine the user input/click
+                    int chosenField = 1; //or 1, hardcoded now just for testing, i will implement a function in libgdx to determine the user input/click
                     useRadio(airplane.getEngine().getCurrentPosition(), diceValue, chosenField);
                     validPlacement = true;
                     break;
@@ -62,6 +62,7 @@ public class CoPilot extends Player {
 
                     if (allFlapsOccupied) {
                         System.out.println("All flap fields are already occupied.");
+                        return;
                     } else {
                         airplane.deployFlaps(diceValue, fieldChoice);
                         validPlacement = true;
@@ -74,6 +75,7 @@ public class CoPilot extends Player {
                             && airplane.getConcentration().getCoffeeFields().get(1).isFilled()
                             && airplane.getConcentration().getCoffeeFields().get(2).isFilled()) {
                         System.out.println("All coffee fields are already filled.");
+                        return;
                     } else {
                         coffeeTokens.setQuantity(coffeeTokens.getQuantity() + 1);
                         airplane.fillCoffeeFields(diceValue);

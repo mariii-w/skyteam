@@ -51,7 +51,7 @@ public class Pilot extends Player {
                     break;
 
                 case "radio":
-                    radio.useRadio(airplane.getEngine().getCurrentPosition(), diceValue, 0,
+                    radio.useRadio(airplane.getEngine().getCurrentPosition(), diceValue, 1,
                             airplane.getPlanesOnTrack());
                     validPlacement = true;
                     break;
@@ -61,6 +61,7 @@ public class Pilot extends Player {
 
                     if (gearFields.get(0).isFilled() && gearFields.get(1).isFilled() && gearFields.get(2).isFilled()) {
                         System.out.println("All landing gear fields are already occupied.");
+                        return;
                     } else {
                         airplane.deployLandingGear(diceValue, fieldChoice);
                         validPlacement = true;
@@ -73,6 +74,7 @@ public class Pilot extends Player {
                     if (brakeStatus.get(0).isFilled() && brakeStatus.get(1).isFilled()
                             && brakeStatus.get(2).isFilled()) {
                         System.out.println("All brake fields are already occupied.");
+                        return;
                     } else {
                         airplane.deployBrakes(diceValue);
                         validPlacement = true;
@@ -84,6 +86,7 @@ public class Pilot extends Player {
                             && airplane.getConcentration().getCoffeeFields().get(1).isFilled()
                             && airplane.getConcentration().getCoffeeFields().get(2).isFilled()) {
                         System.out.println("All coffee fields are already filled.");
+                        return;
                     } else {
                         coffeeTokens.setQuantity(coffeeTokens.getQuantity() + 1);
                         airplane.fillCoffeeFields(diceValue);
