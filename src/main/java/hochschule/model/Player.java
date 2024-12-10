@@ -81,7 +81,9 @@ public abstract class Player {
             if (input.equals("done")) {
                 airplane.getAltitude().getRerollToken().useRerollToken(selectedDice);
                 }
-            } 
+            } else {
+            System.out.println("No more tokens to reroll.");
+        }
     }
 
     

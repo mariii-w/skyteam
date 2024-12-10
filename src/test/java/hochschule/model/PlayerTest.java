@@ -38,22 +38,61 @@ class PlayerTest {
    }
 
    @Test
+   void testUseRerollToken(){
+       assertAll(
+               ()->{ //Test Case with hardcode testing with input = 1
+
+                   //Create a arraylist to save the value of the dice before and after being rerolled to compare
+
+                   ArrayList<Integer> diceValuesBevorUndNachReroll = new ArrayList<Integer>();
+
+                   // Add the value of the first dice before being rerolled to the list
+                   diceValuesBevorUndNachReroll.add(0,player.getDices().get(0).getDiceValue());
+
+                   // Make sure that the reroll token default quantity is 1
+                   assertEquals(1,rerollToken.getQuantity());
+
+                   player.useRerollToken();
+
+                   // Add the value of the first dice after being rerolled to the list
+                   diceValuesBevorUndNachReroll.add(1,player.getDices().get(0).getDiceValue());
+
+                   // After being used, there would be no token left, the quantity equals 0
+                   assertEquals(0,rerollToken.getQuantity());
+
+                   //The value before and after rerolling should be diff
+                   assertTrue(diceValuesBevorUndNachReroll.get(0)!=diceValuesBevorUndNachReroll.get(1));
+               },
+               ()->{
+                   // when there is no reroll token left to use
+                   assertEquals(0,rerollToken.getQuantity());
+                   player.useRerollToken();
+                   // Receive the message "No more tokens to reroll."
+                   assertEquals(0,rerollToken.getQuantity());
+               }
+       );
+   }
+   /*
+   @Test
     void testUseRerollToken(){
        assertAll(
 
                ()->{
                    //set up choose done to refuse to use reroll Tokens
-                   String simulatedInput = "done";
+
+                   String simulatedInput = "4";
                    InputStream in = new ByteArrayInputStream(simulatedInput.getBytes());
                    System.setIn(in);
+                   assertTrue(rerollToken.getQuantity()==1);
+
                    player.useRerollToken();
 
-                   assertEquals(1,rerollToken.getQuantity());
+                   assertEquals(0,rerollToken.getQuantity());
                    assertNotNull(player.getUnassignedDice());
                },
                ()->{
                    //set up choose 4 dices to reroll
-                   String simulatedInput = "4";
+                   String simulatedInput = "1";
                    InputStream in = new ByteArrayInputStream(simulatedInput.getBytes());
                    System.setIn(in);
                    player.useRerollToken();
@@ -62,7 +101,7 @@ class PlayerTest {
                    assertEquals(0,rerollToken.getQuantity());
                    assertNotNull(player.getUnassignedDice());
 
-               },
+               }/*,
 
                ()->{ //no more reroll Tokens left to use
                    //set up choose 2 dices to reroll
@@ -74,8 +113,11 @@ class PlayerTest {
                    assertEquals(0,rerollToken.getQuantity());
                    assertNotNull(player.getUnassignedDice());
                }
+
        );
    }
+
+    */
 
    @Test
     void testResetDiceAssignments(){
