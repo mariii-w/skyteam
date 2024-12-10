@@ -9,6 +9,7 @@ public class Engine {
     private int speed;
     private int blueMarker;
     private int orangeMarker;
+    private boolean result;
 
     private Field pilotField;
     private Field coPilotField;
@@ -43,25 +44,33 @@ public class Engine {
     public void shiftOrangeMarker(){
         orangeMarker++;
     }
+
     public void adjustSpeed(ArrayList<Integer> planeOnTrack){
         speed = pilotField.getPlacedDice() + coPilotField.getPlacedDice();
         System.out.println("Speed adjusted to: " +  speed);
         updatePosition(planeOnTrack);
     }
 
-    public boolean updatePosition(ArrayList<Integer> planesOnTrack){
+    // I have changed this method from boolean to void and set the variable result to check
+    // if position is updated or not
+    // I just access to the result of this method based on variable result
+    // and not use the whole method to check for condition to avoid the repeat of this method to affect the calculation of current position for each round
+    public void updatePosition(ArrayList<Integer> planesOnTrack){
         if (speed < blueMarker) {
         System.out.println("Plane does not move.");
-        return true;
+        result = true;
+        return;
         } else if (speed >= blueMarker && speed <= orangeMarker) {
         // Move 1 step
         if (checkPlanesOnTrack(planesOnTrack, currentPosition + 1)) {
             currentPosition++;
+            result = true;
             System.out.println("Plane moves 1 step. Current position: " + currentPosition);
-            return true;
+            return;
         } else {
             System.out.println("There were planes on your track. You crashed.");
-            return false;
+            result = false;
+            return;
         } 
 
     } else if (speed > orangeMarker) {
@@ -69,15 +78,19 @@ public class Engine {
         if (checkPlanesOnTrack(planesOnTrack, currentPosition + 1) &&
             checkPlanesOnTrack(planesOnTrack, currentPosition + 2)) {
             currentPosition += 2;
+            result = true;
             System.out.println("Plane moves 2 steps. Current position: " + currentPosition);
-            return true;
+            return;
         } else {
             System.out.println("There were planes on your track. You crashed.");
-            return false;
+            result = false;
+            return;
         }
     }
-        return false;
+
     }
+
+
 
     public boolean checkPlanesOnTrack(ArrayList<Integer> planesOnTrack, int currentPosition){
         if(planesOnTrack.get(currentPosition) != 0){
@@ -95,7 +108,7 @@ public class Engine {
             System.out.println("You lost! You overshoot the airport.");
             return false;  
         }
-        if(!updatePosition(planesOnTrack)) {
+        if(result==false) {
             return false;
         }
 
@@ -130,6 +143,9 @@ public class Engine {
     public void resetFields() {
         pilotField.resetField();  
         coPilotField.resetField();   
+    }
+    public boolean getResultOfUpdatePosition(){
+        return result;
     }
 
 }

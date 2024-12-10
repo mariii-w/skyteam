@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="hochschule.model.EngineTest" time="0.028" tests="14" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="hochschule.model.EngineTest" time="0.034" tests="17" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="DE"/>
     <property name="sun.boot.library.path" value="C:\Users\T490s\.jdks\corretto-21.0.5\bin"/>
-    <property name="sun.java.command" value="C:\Users\T490s\AppData\Local\Temp\surefire14384851068627593072\surefirebooter-20241209113241176_3.jar C:\Users\T490s\AppData\Local\Temp\surefire14384851068627593072 2024-12-09T11-32-41_025-jvmRun1 surefire-20241209113241176_1tmp surefire_0-20241209113241176_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\T490s\AppData\Local\Temp\surefire10211484691978350615\surefirebooter-20241210195053889_3.jar C:\Users\T490s\AppData\Local\Temp\surefire10211484691978350615 2024-12-10T19-50-53_647-jvmRun1 surefire-20241210195053889_1tmp surefire_0-20241210195053889_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="C:\Users\T490s\skyteam\target\test-classes;C:\Users\T490s\skyteam\target\classes;C:\Users\T490s\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.0\junit-jupiter-5.10.0.jar;C:\Users\T490s\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.0\junit-jupiter-params-5.10.0.jar;C:\Users\T490s\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.0\junit-jupiter-engine-5.10.0.jar;C:\Users\T490s\.m2\repository\org\junit\platform\junit-platform-engine\1.10.0\junit-platform-engine-1.10.0.jar;C:\Users\T490s\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\T490s\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.0\junit-jupiter-api-5.10.0.jar;C:\Users\T490s\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\T490s\.m2\repository\org\junit\platform\junit-platform-commons\1.10.0\junit-platform-commons-1.10.0.jar;C:\Users\T490s\.m2\repository\org\mockito\mockito-junit-jupiter\5.12.0\mockito-junit-jupiter-5.12.0.jar;C:\Users\T490s\.m2\repository\org\mockito\mockito-core\5.12.0\mockito-core-5.12.0.jar;C:\Users\T490s\.m2\repository\net\bytebuddy\byte-buddy\1.14.15\byte-buddy-1.14.15.jar;C:\Users\T490s\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.15\byte-buddy-agent-1.14.15.jar;C:\Users\T490s\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\T490s\AppData\Local\Temp\surefire14384851068627593072\surefirebooter-20241209113241176_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\T490s\AppData\Local\Temp\surefire10211484691978350615\surefirebooter-20241210195053889_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.5+11-LTS"/>
@@ -60,26 +60,29 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="testResetFields" classname="hochschule.model.EngineTest" time="0.002"/>
+  <testcase name="testPlacePilotDice_InvalidValue" classname="hochschule.model.EngineTest" time="0.0"/>
+  <testcase name="testResetFields" classname="hochschule.model.EngineTest" time="0.0"/>
   <testcase name="testUpdatePositionWithoutMovement" classname="hochschule.model.EngineTest" time="0.001">
     <system-out><![CDATA[Speed adjusted to: 3
 Plane does not move.
 ]]></system-out>
   </testcase>
-  <testcase name="testCheckWinConditionCrashOnTrack" classname="hochschule.model.EngineTest" time="0.001">
+  <testcase name="testCheckWinConditionCrashOnTrack" classname="hochschule.model.EngineTest" time="0.002">
     <system-out><![CDATA[Speed adjusted to: 6
+There were planes on your track. You crashed.
+There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 ]]></system-out>
   </testcase>
-  <testcase name="testAdjustSpeedAndUpdatePositionMoveOneStep" classname="hochschule.model.EngineTest" time="0.001">
+  <testcase name="testAdjustSpeedAndUpdatePositionMoveOneStep" classname="hochschule.model.EngineTest" time="0.0">
     <system-out><![CDATA[Speed adjusted to: 6
 Plane moves 1 step. Current position: 1
 ]]></system-out>
   </testcase>
-  <testcase name="testShiftBlueMarker" classname="hochschule.model.EngineTest" time="0.003"/>
+  <testcase name="testShiftBlueMarker" classname="hochschule.model.EngineTest" time="0.005"/>
   <testcase name="testAdjustSpeedAndCrashDueToPlaneOnTrack" classname="hochschule.model.EngineTest" time="0.001">
     <system-out><![CDATA[Speed adjusted to: 6
 There were planes on your track. You crashed.
@@ -87,18 +90,22 @@ There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 There were planes on your track. You crashed.
+There were planes on your track. You crashed.
+There were planes on your track. You crashed.
 ]]></system-out>
   </testcase>
-  <testcase name="testAllTracksBlocked" classname="hochschule.model.EngineTest" time="0.001">
+  <testcase name="testAllTracksBlocked" classname="hochschule.model.EngineTest" time="0.0">
     <system-out><![CDATA[Speed adjusted to: 5
 There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 There were planes on your track. You crashed.
+There were planes on your track. You crashed.
+There were planes on your track. You crashed.
 ]]></system-out>
   </testcase>
-  <testcase name="testPlacePilotDice" classname="hochschule.model.EngineTest" time="0.001"/>
-  <testcase name="testCheckWinConditionOvershoot" classname="hochschule.model.EngineTest" time="0.001">
+  <testcase name="testPlacePilotDice" classname="hochschule.model.EngineTest" time="0.0"/>
+  <testcase name="testCheckWinConditionOvershoot" classname="hochschule.model.EngineTest" time="0.0">
     <system-out><![CDATA[Speed adjusted to: 12
 Plane moves 2 steps. Current position: 2
 Speed adjusted to: 12
@@ -108,11 +115,20 @@ Plane moves 2 steps. Current position: 6
 You lost! You overshoot the airport.
 ]]></system-out>
   </testcase>
-  <testcase name="testPlaceCoPilotDice" classname="hochschule.model.EngineTest" time="0.001"/>
-  <testcase name="testInitialEngineState" classname="hochschule.model.EngineTest" time="0.0"/>
-  <testcase name="testAdjustSpeedAndMoveTwoSteps" classname="hochschule.model.EngineTest" time="0.001">
+  <testcase name="testPlaceCoPilotDice" classname="hochschule.model.EngineTest" time="0.0"/>
+  <testcase name="testInitialEngineState" classname="hochschule.model.EngineTest" time="0.003"/>
+  <testcase name="testAdjustSpeedAndMoveTwoSteps" classname="hochschule.model.EngineTest" time="0.0">
     <system-out><![CDATA[Speed adjusted to: 10
 Plane moves 2 steps. Current position: 2
+]]></system-out>
+  </testcase>
+  <testcase name="testPlaceCoPilotDice_InvalidValue" classname="hochschule.model.EngineTest" time="0.001"/>
+  <testcase name="testUpdatePositionMoveTwoSteps_Crash" classname="hochschule.model.EngineTest" time="0.001">
+    <system-out><![CDATA[Speed adjusted to: 12
+There were planes on your track. You crashed.
+There were planes on your track. You crashed.
+There were planes on your track. You crashed.
+There were planes on your track. You crashed.
 ]]></system-out>
   </testcase>
   <testcase name="testCheckWinConditionSuccess" classname="hochschule.model.EngineTest" time="0.001">
@@ -127,5 +143,5 @@ Plane does not move.
 Plane does not move.
 ]]></system-out>
   </testcase>
-  <testcase name="testShiftOrangeMarker" classname="hochschule.model.EngineTest" time="0.002"/>
+  <testcase name="testShiftOrangeMarker" classname="hochschule.model.EngineTest" time="0.0"/>
 </testsuite>

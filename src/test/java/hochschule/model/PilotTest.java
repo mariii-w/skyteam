@@ -17,6 +17,11 @@ class PilotTest {
         coPilot = new CoPilot("CoPilot", airplane);
     }
     @Test
+    void testInvalidValues() {
+        pilot.placeDice(3,"enginer",1);
+        assertNull(airplane.getEngine().getCoPilotField().getPlacedDice());
+    }
+    @Test
     void testPlaceDiceEngine(){
         coPilot.placeDice(3,"ENGINE",0);
         pilot.placeDice(3,"ENGINE",0);

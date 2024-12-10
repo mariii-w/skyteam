@@ -55,11 +55,11 @@ public class Airplane {
         coffee.fillCoffeeFields(diceValue);
     }
     public boolean checkAirplaneConditions(){ //checking for every Round, not end Round (we have a seperate function)
-        if(axis.getCurrentTilt() == -1){ 
+        if(axis.getCurrentTilt() == -1){
             System.out.println("The plane has spun and crashed!");
             return false;
         }
-        if(!engine.checkWinLossConditionForEngine(planesOnTrack)){
+        if(engine.checkWinLossConditionForEngine(planesOnTrack)==false){
             return false;
         }
         return true;

@@ -10,7 +10,6 @@ hochschule\model\Concentration.class
 hochschule\model\Dice.class
 hochschule\model\LandingGear.class
 hochschule\model\Game.class
-hochschule\model\Main.class
 hochschule\model\Pilot.class
 hochschule\model\Flap.class
 hochschule\model\Field.class

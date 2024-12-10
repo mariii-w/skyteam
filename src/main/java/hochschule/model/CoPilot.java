@@ -86,9 +86,9 @@ public class CoPilot extends Player {
                     break;
 
                 default:
+                    playerInput = "enginer";  //hardcoded for testing, later it will be based on user clicks
                     System.out.println("Invalid input. Read the rules first, FOOL!");
-                    
-                    playerInput = "engine";  //hardcoded for testing, later it will be based on user clicks
+                    validPlacement = true;
                     break;
             }
         }

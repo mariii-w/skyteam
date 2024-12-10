@@ -60,5 +60,8 @@ public class Axis {
         pilotField.resetField();  
         coPilotField.resetField();   
     }
+    public void setCurrentTilt(int newTilt) {
+        currentTilt = newTilt;
+    }
 
 }

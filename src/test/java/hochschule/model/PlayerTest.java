@@ -61,7 +61,7 @@ class PlayerTest {
                    assertEquals(0,rerollToken.getQuantity());
 
                    //The value before and after rerolling should be diff
-                   assertTrue(diceValuesBevorUndNachReroll.get(0)!=diceValuesBevorUndNachReroll.get(1));
+                   assertTrue(diceValuesBevorUndNachReroll.get(0).intValue()!=diceValuesBevorUndNachReroll.get(1).intValue());
                },
                ()->{
                    // when there is no reroll token left to use

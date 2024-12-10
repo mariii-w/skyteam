@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="hochschule.model.PilotTest" time="0.038" tests="10" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="hochschule.model.PilotTest" time="0.043" tests="10" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="DE"/>
     <property name="sun.boot.library.path" value="C:\Users\T490s\.jdks\corretto-21.0.5\bin"/>
-    <property name="sun.java.command" value="C:\Users\T490s\AppData\Local\Temp\surefire14384851068627593072\surefirebooter-20241209113241176_3.jar C:\Users\T490s\AppData\Local\Temp\surefire14384851068627593072 2024-12-09T11-32-41_025-jvmRun1 surefire-20241209113241176_1tmp surefire_0-20241209113241176_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\T490s\AppData\Local\Temp\surefire10211484691978350615\surefirebooter-20241210195053889_3.jar C:\Users\T490s\AppData\Local\Temp\surefire10211484691978350615 2024-12-10T19-50-53_647-jvmRun1 surefire-20241210195053889_1tmp surefire_0-20241210195053889_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="C:\Users\T490s\skyteam\target\test-classes;C:\Users\T490s\skyteam\target\classes;C:\Users\T490s\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.0\junit-jupiter-5.10.0.jar;C:\Users\T490s\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.0\junit-jupiter-params-5.10.0.jar;C:\Users\T490s\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.0\junit-jupiter-engine-5.10.0.jar;C:\Users\T490s\.m2\repository\org\junit\platform\junit-platform-engine\1.10.0\junit-platform-engine-1.10.0.jar;C:\Users\T490s\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\T490s\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.0\junit-jupiter-api-5.10.0.jar;C:\Users\T490s\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\T490s\.m2\repository\org\junit\platform\junit-platform-commons\1.10.0\junit-platform-commons-1.10.0.jar;C:\Users\T490s\.m2\repository\org\mockito\mockito-junit-jupiter\5.12.0\mockito-junit-jupiter-5.12.0.jar;C:\Users\T490s\.m2\repository\org\mockito\mockito-core\5.12.0\mockito-core-5.12.0.jar;C:\Users\T490s\.m2\repository\net\bytebuddy\byte-buddy\1.14.15\byte-buddy-1.14.15.jar;C:\Users\T490s\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.15\byte-buddy-agent-1.14.15.jar;C:\Users\T490s\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\T490s\AppData\Local\Temp\surefire14384851068627593072\surefirebooter-20241209113241176_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\T490s\AppData\Local\Temp\surefire10211484691978350615\surefirebooter-20241210195053889_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.5+11-LTS"/>
@@ -60,13 +60,13 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="testPlaceDiceAxisPass90Degree" classname="hochschule.model.PilotTest" time="0.005">
+  <testcase name="testPlaceDiceAxisPass90Degree" classname="hochschule.model.PilotTest" time="0.006">
     <system-out><![CDATA[Axis adjusted. Current tilt: 2
 Axis adjusted. Current tilt: 1
 Plane tilted 90 degrees. GAME OVER
 ]]></system-out>
   </testcase>
-  <testcase name="testPlaceDiceLandingGear" classname="hochschule.model.PilotTest" time="0.004">
+  <testcase name="testPlaceDiceLandingGear" classname="hochschule.model.PilotTest" time="0.008">
     <system-out><![CDATA[Landing Gear 2 is now deployed.
 Invalid dice value for Landing Gear 1!
 Landing Gear 1 is now deployed.
@@ -75,8 +75,8 @@ Landing Gear 3 is now deployed.
 All landing gear fields are already occupied.
 ]]></system-out>
   </testcase>
-  <testcase name="testDicesOnRequiredFields" classname="hochschule.model.PilotTest" time="0.003"/>
-  <testcase name="testPlaceDiceBrakes" classname="hochschule.model.PilotTest" time="0.004">
+  <testcase name="testDicesOnRequiredFields" classname="hochschule.model.PilotTest" time="0.0"/>
+  <testcase name="testPlaceDiceBrakes" classname="hochschule.model.PilotTest" time="0.0">
     <system-out><![CDATA[Brake field 1 must be deployed first before deploying brake field 2.
 Brake field 1 is now deployed.
 Brake field 1 is already occupied.
@@ -85,25 +85,25 @@ Brake field 3 is now deployed.
 All brake fields are already occupied.
 ]]></system-out>
   </testcase>
-  <testcase name="testPlaceDiceEngine" classname="hochschule.model.PilotTest" time="0.001">
+  <testcase name="testPlaceDiceEngine" classname="hochschule.model.PilotTest" time="0.005">
     <system-out><![CDATA[Speed adjusted to: 6
 Plane moves 1 step. Current position: 1
 ]]></system-out>
   </testcase>
-  <testcase name="testPlaceDiceConcentration" classname="hochschule.model.PilotTest" time="0.004">
+  <testcase name="testPlaceDiceConcentration" classname="hochschule.model.PilotTest" time="0.005">
     <system-out><![CDATA[Coffee Field 1 is now filled with dice value 3.
 Coffee Field 2 is now filled with dice value 4.
 Coffee Field 3 is now filled with dice value 3.
 All coffee fields are already filled.
 ]]></system-out>
   </testcase>
-  <testcase name="testPlaceDiceRadio" classname="hochschule.model.PilotTest" time="0.001">
+  <testcase name="testPlaceDiceRadio" classname="hochschule.model.PilotTest" time="0.0">
     <system-out><![CDATA[Field 1 is now filled.
 Plane removed from field 3
 Current Track: [0, 0, 1, 1, 1, 3, 2]
 ]]></system-out>
   </testcase>
-  <testcase name="testPlaceDiceEngineWhenCrashHappen" classname="hochschule.model.PilotTest" time="0.001">
+  <testcase name="testPlaceDiceEngineWhenCrashHappen" classname="hochschule.model.PilotTest" time="0.006">
     <system-out><![CDATA[Speed adjusted to: 7
 Plane moves 1 step. Current position: 1
 Speed adjusted to: 12
@@ -111,8 +111,8 @@ There were planes on your track. You crashed.
 There were planes on your track. You crashed.
 ]]></system-out>
   </testcase>
-  <testcase name="testGetRaidoPilot" classname="hochschule.model.PilotTest" time="0.001"/>
-  <testcase name="testPlaceDiceAxis" classname="hochschule.model.PilotTest" time="0.001">
+  <testcase name="testGetRaidoPilot" classname="hochschule.model.PilotTest" time="0.0"/>
+  <testcase name="testPlaceDiceAxis" classname="hochschule.model.PilotTest" time="0.0">
     <system-out><![CDATA[Axis adjusted. Current tilt: 2
 ]]></system-out>
   </testcase>

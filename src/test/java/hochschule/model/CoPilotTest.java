@@ -16,7 +16,11 @@ class CoPilotTest {
         coPilot = new CoPilot("Copilot", airplane);
         pilot = new Pilot("Pilot", airplane);
     }
-
+    @Test
+    void testInvalidValues() {
+        coPilot.placeDice(3,"enginer",1);
+        assertNull(airplane.getEngine().getPilotField().getPlacedDice());
+    }
     @Test
     void testPlaceDiceEngine(){
         coPilot.placeDice(3,"ENGINE",0);
@@ -28,6 +32,14 @@ class CoPilotTest {
     @Test
     void testPlaceDiceEngineWhenCrashHappen(){
         assertAll(
+                ()->{
+                    coPilot.placeDice(3,"ENGINE",0);
+                    pilot.placeDice(4,"ENGINE",0);
+                    assertEquals(3,airplane.getEngine().getCoPilotField().getPlacedDice());
+                    assertEquals(4,airplane.getEngine().getPilotField().getPlacedDice());
+                    assertEquals(7,airplane.getEngine().getSpeed());
+                    assertEquals(1,airplane.getEngine().getCurrentPosition());
+                },
                 ()->{
                     coPilot.placeDice(3,"ENGINE",0);
                     pilot.placeDice(4,"ENGINE",0);

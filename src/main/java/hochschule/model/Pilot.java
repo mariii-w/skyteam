@@ -97,8 +97,9 @@ public class Pilot extends Player {
                     break;
 
                 default:
+                    playerInput = "enginer"; // hardcoded value for testing
                     System.out.println("Invalid input. Read the rules first, FOOL!");
-                    playerInput = "engine"; // hardcoded value for testing
+                    validPlacement = true;
                     break;
             }
         }
