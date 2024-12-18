@@ -148,4 +148,11 @@ public class Engine {
         return result;
     }
 
+    public void setCurrentPosition(int currentPosition) {
+        this.currentPosition = currentPosition;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
 }

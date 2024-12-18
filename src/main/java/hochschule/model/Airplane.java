@@ -93,5 +93,4 @@ public class Airplane {
         return planesOnTrack;
     }
 
-   
 }

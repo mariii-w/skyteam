@@ -11,6 +11,7 @@ public class Game {
     public Game() {
         airplane = new Airplane();
         currentRoundNumber = 1;
+        gameOver = false;
         startGame();
     }
 
@@ -74,19 +75,6 @@ public class Game {
         } else if (!stillAlive) {
             endGame();
         } else {
-            currentRoundNumber++;
-
-            pilot.resetDiceAssignments();
-            coPilot.resetDiceAssignments();
-
-            pilot.rerollDice();
-            coPilot.rerollDice();
-
-            pilot.getRadio().resetFields();
-            coPilot.getRadio().resetFields();
-            airplane.getAltitude().adjustAltitude(currentRoundNumber);
-            startRound();
-
             System.out.println("Final round completed. Ending the game.");
             endGame();
         }
@@ -94,6 +82,7 @@ public class Game {
 
     public void endGame() {
         if (currentRoundNumber == 7 && checkWinningConditions()) {
+            gameOver = true;
             System.err.println("You won!");
         } else {
             gameOver = true;
@@ -134,5 +123,20 @@ public class Game {
         }
 
         return true;
+    }
+
+    public Airplane getAirplane() {
+        return airplane;
+    }
+
+    public int getCurrentRoundNumber() {
+        return currentRoundNumber;
+    }
+
+    public boolean isGameOver() {
+        if(getCurrentRoundNumber() == 7) {
+            return true;
+        }
+        return false;
     }
 }
